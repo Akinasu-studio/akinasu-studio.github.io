@@ -33,6 +33,21 @@
             "comment": "GoOrElse グループ招待"
           }
         ]
+      },
+      {
+        "appIDs": [
+          "5WJ92PXT3P.com.oppstudio.courtside"
+        ],
+        "components": [
+          {
+            "/": "/courtside/join/*",
+            "comment": "Courtside 試合への参加（QRコード）"
+          },
+          {
+            "/": "/courtside/join",
+            "comment": "Courtside 試合への参加（末尾スラッシュなし）"
+          }
+        ]
       }
     ]
   }

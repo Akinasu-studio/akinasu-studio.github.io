@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-itunes-app" content="app-id=6835940939">
+<title>Courtside 試合に参加</title>
+<style>
+:root{--court:#14201B;--line:rgba(236,232,220,.22);--chalk:#ECE8DC;--muted:#A8AFA6;--ball:#D7E64A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--court);color:var(--chalk);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;line-height:1.6}
+main{max-width:480px;margin:0 auto;padding:40px 16px}
+img.icon{width:72px;height:72px;border-radius:16px;display:block;margin:0 0 20px}
+h1{font-size:22px;margin:0 0 8px}
+p{margin:0 0 16px}
+.muted{color:var(--muted);font-size:14px}
+.code{font:700 40px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px;margin:8px 0 24px}
+.btn{display:block;width:100%;padding:14px;margin:0 0 12px;border-radius:12px;border:1px solid var(--chalk);background:transparent;color:var(--chalk);font:inherit;font-weight:600;text-align:center;text-decoration:none}
+.primary{background:var(--ball);border-color:var(--ball);color:#14201B}
+ol{padding-left:1.4em;margin:0 0 16px}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../../images/courtside_icon_1024.png" alt="" width="72" height="72">
+
+  <section id="ok" hidden>
+    <h1 data-ja="試合に招待されています" data-en="You're invited to a match">試合に招待されています</h1>
+    <p data-ja="Courtside は、テニス・パデル・バドミントン・卓球のスコアを、近くの iPhone どうしで同期するアプリです。参加は無料です。" data-en="Courtside keeps tennis, padel, badminton and table tennis scores in sync across nearby iPhones. Joining is free.">Courtside は、テニス・パデル・バドミントン・卓球のスコアを、近くの iPhone どうしで同期するアプリです。参加は無料です。</p>
+    <p class="muted" data-ja="参加コード" data-en="Join code">参加コード</p>
+    <div id="code" class="code"></div>
+    <a id="store" class="btn primary" href="https://apps.apple.com/app/id6835940939" data-ja="App Store で入手（無料）" data-en="Get it on the App Store (free)">App Store で入手（無料）</a>
+    <a id="open" class="btn" data-ja="アプリで開く" data-en="Open in the app">アプリで開く</a>
+    <hr>
+    <ol class="muted">
+      <li data-ja="アプリを入れたら、もう一度カメラで QR コードを読んでください。" data-en="After installing, scan the QR code again with the Camera.">アプリを入れたら、もう一度カメラで QR コードを読んでください。</li>
+      <li data-ja="または、アプリの「試合に参加する」で上のコードを入力してください。" data-en="Or tap “Join a match” in the app and enter the code above.">または、アプリの「試合に参加する」で上のコードを入力してください。</li>
+    </ol>
+    <p class="muted" data-ja="インターネットもアカウントも使いません。試合を作った人の iPhone の近くで参加してください。" data-en="No internet or account needed. Join near the iPhone that created the match.">インターネットもアカウントも使いません。試合を作った人の iPhone の近くで参加してください。</p>
+  </section>
+
+  <section id="bad" hidden>
+    <h1 data-ja="参加コードが読み取れません" data-en="The join code can't be read">参加コードが読み取れません</h1>
+    <p data-ja="試合を作った人の画面の QR コードを、もう一度読んでください。" data-en="Scan the QR code on the host's screen again.">試合を作った人の画面の QR コードを、もう一度読んでください。</p>
+    <a class="btn primary" href="https://apps.apple.com/app/id6835940939" data-ja="App Store で入手（無料）" data-en="Get it on the App Store (free)">App Store で入手（無料）</a>
+  </section>
+
+  <p class="muted"><a href="../" style="color:var(--muted)">Courtside</a></p>
+</main>
+<script>
+(function () {
+  var lang = (navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
+  document.documentElement.lang = lang;
+  if (lang === 'en') {
+    document.title = 'Join a Courtside match';
+    document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-en'); });
+  }
+  // アプリの RoomCode と同じ: 6文字、紛らわしい 0/O/1/I/L は使わない
+  var raw = new URLSearchParams(location.search).get('code') || '';
+  var code = raw.toUpperCase().replace(/[\s-]/g, '');
+  if (!/^[2-9A-HJKMNP-Z]{6}$/.test(code)) {
+    document.getElementById('bad').hidden = false;
+    return;
+  }
+  document.getElementById('ok').hidden = false;
+  document.getElementById('code').textContent = code.slice(0, 3) + ' ' + code.slice(3);
+  document.getElementById('open').href = 'courtside://join?code=' + code;
+})();
+</script>
+</body>
+</html>
