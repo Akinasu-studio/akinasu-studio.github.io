@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外貨の割り勘計算ツール｜海外旅行の立て替えを日本円で精算 - Evenso</title>
+<meta name="description" content="海外旅行の割り勘を、外貨のまま入力して日本円でいくら払えばいいかその場で計算。誰が誰にいくら送金すればいいかも最小の回数で表示します。登録不要・無料。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://akinasu-studio.github.io/kawase/calculator/">
+<meta name="apple-itunes-app" content="app-id=6835717269">
+<meta property="og:type" content="website">
+<meta property="og:title" content="外貨の割り勘計算ツール - Evenso">
+<meta property="og:description" content="旅先の通貨で入力して、日本円での精算額と送金の組み合わせをその場で計算。登録不要・無料。">
+<meta property="og:url" content="https://akinasu-studio.github.io/kawase/calculator/">
+<meta property="og:image" content="https://akinasu-studio.github.io/images/kawase_icon_1024.png">
+<link rel="icon" href="../../images/kawase_icon_1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"外貨の割り勘計算ツール","url":"https://akinasu-studio.github.io/kawase/calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"Akinasu Studio"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"海外旅行の割り勘は、どのレートで計算すればいいですか？","acceptedAnswer":{"@type":"Answer","text":"手早く済ませるなら、全員で同じ参考レートを使うのがかんたんです。ただし実際には両替した場所やタイミング、カードの手数料で、人によって払った日本円は違います。公平にしたい場合は、各自が実際に両替したレートで計算します。"}},
+{"@type":"Question","name":"現金とカード払いが混ざっているときは？","acceptedAnswer":{"@type":"Answer","text":"カード払いは、明細に載る日本円の金額がいちばん正確です。明細が届く前は、参考レートにカード会社の手数料(数%)を足した額で見積もり、届いたら確定額に直すとずれが出ません。"}},
+{"@type":"Question","name":"入力した内容はどこかに送信されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。計算はブラウザの中だけで行います。参考レートを取得するときに、通貨の種類だけを為替レートのサービスに問い合わせます。"}}
+]}
+]}
+</script>
+<style>
+:root{
+  --bg:#F5F1EA; --surface:#FFFDF8; --surface-2:#EFE9DF; --ink:#1F2430; --ink-2:#5E6371; --line:#E2DACC;
+  --accent:#D4472C; --accent-ink:#fff; --green:#2E7D5B; --gold:#B8862B; --gold-bg:#F6EBCF;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17181C; --surface:#212227; --surface-2:#2A2C32; --ink:#F1ECE3; --ink-2:#A9A69F; --line:#34363D;
+  --accent:#E8644A; --green:#5DB48A; --gold:#D9AE5B; --gold-bg:#3A3122;
+}}
+:root[data-theme="dark"]{
+  --bg:#17181C; --surface:#212227; --surface-2:#2A2C32; --ink:#F1ECE3; --ink-2:#A9A69F; --line:#34363D;
+  --accent:#E8644A; --green:#5DB48A; --gold:#D9AE5B; --gold-bg:#3A3122;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:16px}
+a{color:var(--green)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700}
+.brand img{width:32px;height:32px;border-radius:8px}
+.pill{font-size:.85rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+.hero{padding:28px 0 18px}
+.hero h1{font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.35;margin:0 0 10px;letter-spacing:.02em}
+.hero p{margin:0;color:var(--ink-2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:.78rem;background:var(--surface-2);border-radius:999px;padding:3px 10px;color:var(--ink-2)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin:16px 0}
+.step{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.step b{font-family:var(--serif);font-size:1.15rem}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.8rem;font-weight:700;flex:none;transform:translateY(-1px)}
+label.small{display:block;font-size:.8rem;color:var(--ink-2);margin-bottom:4px}
+select,input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0;width:100%}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.rate input{width:120px;flex:none;background:var(--surface);text-align:right}
+.rate .note{flex-basis:100%;font-size:.78rem;color:var(--ink-2)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px}
+button.link{border:none;background:none;color:var(--green);padding:0;text-decoration:underline;font-size:.78rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;background:var(--surface-2);border-radius:999px;padding:4px 6px 4px 4px}
+.chip .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:700}
+.chip input{border:none;background:transparent;padding:2px 0;width:4.2em}
+.chip button{border:none;background:none;padding:0 4px;color:var(--ink-2);font-size:1.1rem;line-height:1}
+.add{border-style:dashed;color:var(--ink-2);border-radius:999px}
+.pay{display:grid;grid-template-columns:1.1fr 1.4fr 1.2fr auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
+.pay:last-of-type{border-bottom:none}
+.amt{display:flex;gap:0}
+.amt input{border-radius:10px 0 0 10px;text-align:right}
+.amt select{width:auto;flex:none;min-width:4.6em;border-radius:0 10px 10px 0;border-left:none;padding:9px 4px;background:var(--surface-2)}
+.del{border:none;background:none;color:var(--ink-2);font-size:1.3rem;padding:6px}
+.hint{font-size:.8rem;color:var(--ink-2);margin:10px 0 0}
+
+.result{border:2px solid var(--ink);background:var(--surface)}
+.total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.total .big{font-family:var(--serif);font-size:2rem;font-weight:700}
+.total .sub{color:var(--ink-2);font-size:.85rem}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:14px 0}
+.person{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;font-size:.85rem}
+.person strong{display:block;font-size:.95rem}
+.person .bal{font-weight:700}
+.pos{color:var(--green)} .neg{color:var(--accent)}
+.sect{font-size:.8rem;color:var(--ink-2);display:flex;align-items:center;gap:8px;margin:14px 0 8px}
+.sect::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.transfer{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg)}
+.transfer .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;flex:none}
+.transfer .who{flex:1;font-size:.9rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.transfer .yen{font-family:var(--serif);font-size:1.3rem;font-weight:700;white-space:nowrap}
+.empty{color:var(--ink-2);font-size:.9rem;padding:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.nudge{margin-top:16px;background:var(--gold-bg);border-radius:14px;padding:14px 16px;font-size:.9rem}
+.nudge b{display:block;margin-bottom:4px}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 8px;margin-right:4px}
+
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:14px;padding:12px 18px;font-weight:700;margin-top:10px}
+.cta small{display:block;font-weight:400;font-size:.72rem;opacity:.8}
+.cta svg{width:22px;height:22px;flex:none}
+
+section.app{padding:28px 0}
+section.app h2,section.faq h2,section.cmp h2{font-family:var(--serif);font-size:1.5rem;line-height:1.4;margin:0 0 8px}
+.lead{color:var(--ink-2);margin:0 0 16px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.shots figure{margin:0;flex:0 0 min(62%,230px);scroll-snap-align:start}
+.shots img{width:100%;height:auto;border-radius:16px;display:block;border:1px solid var(--line)}
+.shots figcaption{font-size:.82rem;color:var(--ink-2);margin-top:6px}
+.feat{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.feat li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.feat b{display:block}
+.feat span{font-size:.88rem;color:var(--ink-2)}
+
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--surface-2);font-weight:700}
+td.y{color:var(--green);font-weight:700} td.n{color:var(--ink-2)}
+
+section.faq{padding:20px 0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--ink-2);font-size:.92rem}
+
+footer{padding:28px 0 40px;color:var(--ink-2);font-size:.82rem;border-top:1px solid var(--line);margin-top:24px}
+footer a{color:var(--ink-2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.85rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media (max-width:560px){
+  .pay{grid-template-columns:.9fr 1.3fr auto;grid-template-areas:"who amt del" "memo memo memo"}
+  .pay .f-who{grid-area:who}.pay .f-amt{grid-area:amt}.pay .f-memo{grid-area:memo}.pay .del{grid-area:del}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../"><img src="../../images/kawase_icon_1024.png" alt="" width="32" height="32">Evenso</a>
+    <a class="pill" href="#app">iPhoneアプリ</a>
+  </header>
+
+  <div class="hero">
+    <h1>外貨の割り勘計算ツール</h1>
+    <p>旅先の通貨のまま入力するだけ。日本円でいくら払えばいいか、誰が誰に送金すればいいかを、その場で計算します。</p>
+    <div class="tags"><span class="tag">登録不要</span><span class="tag">無料</span><span class="tag">入力内容は送信されません</span></div>
+  </div>
+
+  <!-- 1. currencies -->
+  <div class="card">
+    <p class="step"><span class="num">1</span><b>通貨とレート</b></p>
+    <div class="grid2">
+      <div><label class="small" for="cur">旅先の通貨</label><select id="cur"></select></div>
+      <div><label class="small" for="home">精算する通貨</label><select id="home"></select></div>
+    </div>
+    <div class="rate">
+      <span>1 <span class="curCode">THB</span> =</span>
+      <input id="rate" inputmode="decimal" aria-label="レート">
+      <span class="homeCode">JPY</span>
+      <span class="note"><span id="rateNote">参考レートを取得しています…</span> <button class="link" id="refetch" type="button">再取得</button></span>
+    </div>
+  </div>
+
+  <!-- 2. members -->
+  <div class="card">
+    <p class="step"><span class="num">2</span><b>メンバー</b></p>
+    <div class="chips" id="members"></div>
+  </div>
+
+  <!-- 3. payments -->
+  <div class="card">
+    <p class="step"><span class="num">3</span><b>だれが、いくら払った？</b></p>
+    <div id="pays"></div>
+    <div class="actions"><button type="button" class="add" id="addPay">＋ 支払いを追加</button></div>
+    <p class="hint">このツールでは、すべての支払いをメンバー全員で均等に割ります。</p>
+  </div>
+
+  <!-- result -->
+  <div class="card result" id="result" aria-live="polite">
+    <p class="step"><span class="num" style="background:var(--accent)">✓</span><b>精算結果</b></p>
+    <div class="total"><span class="big" id="total">¥0</span><span class="sub" id="totalSub"></span></div>
+    <div class="people" id="people"></div>
+    <div class="sect">送金</div>
+    <div id="transfers"></div>
+    <div class="actions"><button type="button" id="copy">結果をテキストでコピー</button><button type="button" id="reset">最初から</button></div>
+
+    <div class="nudge">
+      <b><span class="badge">注意</span>全員が同じレートで計算しています</b>
+      実際には、両替した場所やタイミング、カードの手数料で、人によって払った日本円は違います。iPhoneアプリの Evenso なら、両替を記録するだけで一人ひとりの「実レート」で精算できます。
+      <br><a class="cta" href="https://apps.apple.com/app/id6835717269" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg>
+        <span>App Store で Evenso を見る<small>無料・アカウント不要</small></span></a>
+    </div>
+  </div>
+
+  <!-- app intro -->
+  <section class="app" id="app">
+    <h2>旅行中ずっと記録するなら、<br>アプリの Evenso</h2>
+    <p class="lead">このページは「その場で一回だけ」計算するためのツールです。旅行のあいだの支払いをみんなで記録して、最後にすっきり精算したいときは iPhone アプリをどうぞ。</p>
+    <div class="shots">
+      <figure><img src="img/2-settlement.jpg" alt="Evenso の精算画面。送金は最小の回数で表示される" width="600" height="1304" loading="lazy"><figcaption>送金は最小の回数で</figcaption></figure>
+      <figure><img src="img/3-exchanges.jpg" alt="Evenso の両替記録画面。両替から各自の実レートを計算" width="600" height="1304" loading="lazy"><figcaption>両替を記録して、各自の実レートで</figcaption></figure>
+      <figure><img src="img/1-trips.jpg" alt="Evenso のグループ一覧画面" width="600" height="1304" loading="lazy"><figcaption>ふだんの割り勘も、海外旅行も</figcaption></figure>
+    </div>
+    <ul class="feat">
+      <li><b>一人ひとりの「実レート」で精算</b><span>3万円→6,200バーツのように両替を記録するだけ。現金の支払いは、その人が実際に両替したレートで日本円に換算します。</span></li>
+      <li><b>カード払いは見積もり→明細で確定</b><span>参考レート＋カード手数料で見積もり、明細が届いたら確定額に直せます。見積もりを含むときはひと目でわかります。</span></li>
+      <li><b>招待リンクでみんなで記録</b><span>LINE などでリンクを送れば、全員で同じグループに記録できます。招待された人は無料・アカウント不要。</span></li>
+      <li><b>割り方も自由</b><span>均等割り・金額指定・比率(1.5倍など)に対応し、支払いごとに割る人を選べます。グループ・支払いの数は無料で無制限。</span></li>
+    </ul>
+    <a class="cta" href="https://apps.apple.com/app/id6835717269" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg>
+      <span>App Store でダウンロード<small>iPhone 用・無料</small></span></a>
+  </section>
+
+  <section class="cmp">
+    <h2>このツールとアプリのちがい</h2>
+    <table>
+      <thead><tr><th></th><th>このツール</th><th>Evenso アプリ</th></tr></thead>
+      <tbody>
+        <tr><td>外貨→日本円の割り勘計算</td><td class="y">○</td><td class="y">○</td></tr>
+        <tr><td>最小回数の送金を表示</td><td class="y">○</td><td class="y">○</td></tr>
+        <tr><td>各自の実レートで精算</td><td class="n">—</td><td class="y">○</td></tr>
+        <tr><td>カード払いの見積もり・確定</td><td class="n">—</td><td class="y">○</td></tr>
+        <tr><td>割る人・比率を支払いごとに</td><td class="n">—</td><td class="y">○</td></tr>
+        <tr><td>記録の保存・オフライン</td><td class="n">—</td><td class="y">○</td></tr>
+        <tr><td>みんなで共同編集</td><td class="n">—</td><td class="y">○</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="faq">
+    <h2>よくある質問</h2>
+    <details><summary>海外旅行の割り勘は、どのレートで計算すればいいですか？</summary>
+      <p>手早く済ませるなら、全員で同じ参考レートを使うのがかんたんです(このツールの方法)。ただし実際には両替した場所やタイミング、カードの手数料で、人によって払った日本円は違います。公平にしたい場合は、各自が実際に両替したレートで計算します。</p></details>
+    <details><summary>現金とカード払いが混ざっているときは？</summary>
+      <p>カード払いは、明細に載る日本円の金額がいちばん正確です。明細が届く前は、参考レートにカード会社の手数料(数%)を足した額で見積もり、届いたら確定額に直すとずれが出ません。</p></details>
+    <details><summary>日本円で払った分と外貨で払った分を混ぜられますか？</summary>
+      <p>はい。支払いごとに、金額の横の通貨を切り替えてください。</p></details>
+    <details><summary>入力した内容はどこかに送信されますか？</summary>
+      <p>いいえ。計算はブラウザの中だけで行い、入力内容はこの端末のブラウザにだけ一時的に残ります。参考レートを取得するときに、通貨の種類だけを為替レートのサービスに問い合わせます。</p></details>
+  </section>
+
+  <footer>
+    <p>参考レートは目安です。実際の両替やカードのレートとは異なります。<br>
+    <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a></p>
+    <p><a href="../">Evenso サポート</a> ・ <a href="../privacy-policy.html">プライバシーポリシー</a> ・ <a href="../../">Akinasu Studio</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const CURRENCIES = [
+    ["JPY","日本円"],["USD","米ドル"],["EUR","ユーロ"],["KRW","韓国ウォン"],["TWD","台湾ドル"],["THB","タイバーツ"],
+    ["CNY","人民元"],["HKD","香港ドル"],["SGD","シンガポールドル"],["VND","ベトナムドン"],["PHP","フィリピンペソ"],
+    ["IDR","インドネシアルピア"],["MYR","マレーシアリンギット"],["GBP","英ポンド"],["AUD","豪ドル"],["NZD","NZドル"],
+    ["CAD","カナダドル"],["CHF","スイスフラン"],["MXN","メキシコペソ"],["TRY","トルコリラ"],["AED","UAEディルハム"],["INR","インドルピー"]
+  ];
+  const COLORS = ["#D4472C","#2E7D5B","#3B5BA5","#B8862B","#8A4FA3","#2A8A9A","#C2577A","#6B7A2E"];
+  const KEY = "evenso-calc-v1";
+  const $ = (id) => document.getElementById(id);
+
+  let uid = 0;
+  const defaults = () => ({
+    cur: "THB", home: "JPY", rate: "", rateAuto: true,
+    members: [{id:++uid,name:"あおい"},{id:++uid,name:"けん"},{id:++uid,name:"みさき"}],
+    pays: []
+  });
+  let s = load() || defaults();
+  if (!s.pays.length) s.pays = [
+    {id:++uid, who:s.members[0].id, memo:"ホテル", amt:"4700", inHome:false},
+    {id:++uid, who:s.members[1].id, memo:"夕食", amt:"3580", inHome:false}
+  ];
+  uid = Math.max(uid, ...s.members.map(m=>m.id), ...s.pays.map(p=>p.id));
+
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} }
+
+  const digits = (c) => new Intl.NumberFormat("ja-JP",{style:"currency",currency:c}).resolvedOptions().maximumFractionDigits;
+  const fmt = (minor, c) => {
+    const d = digits(c);
+    return new Intl.NumberFormat("ja-JP",{style:"currency",currency:c,minimumFractionDigits:d,maximumFractionDigits:d}).format(minor / 10**d);
+  };
+  const num = (v) => { const n = parseFloat(String(v).replace(/[,，\s]/g,"")); return isFinite(n) ? n : 0; };
+  const esc = (t) => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const color = (m) => COLORS[s.members.indexOf(m) % COLORS.length];
+  const initial = (m) => (m.name.trim() || "?").slice(0,1);
+
+  // ---- currencies
+  const opts = CURRENCIES.map(([c,n]) => `<option value="${c}">${c} ${n}</option>`).join("");
+  $("cur").innerHTML = opts; $("home").innerHTML = opts;
+  $("cur").value = s.cur; $("home").value = s.home;
+  $("rate").value = s.rate;
+  $("cur").onchange = () => { s.cur = $("cur").value; fetchRate(); };
+  $("home").onchange = () => { s.home = $("home").value; fetchRate(); };
+  $("rate").oninput = () => { s.rate = $("rate").value; s.rateAuto = false; $("rateNote").textContent = "手入力したレートで計算しています。"; calc(); };
+  $("refetch").onclick = () => fetchRate(true);
+
+  async function fetchRate(force){
+    document.querySelectorAll(".curCode").forEach(e=>e.textContent=s.cur);
+    document.querySelectorAll(".homeCode").forEach(e=>e.textContent=s.home);
+    renderPays();
+    if (s.cur === s.home){ s.rate = "1"; $("rate").value = "1"; $("rateNote").textContent = "同じ通貨です。"; calc(); return; }
+    if (!force && !s.rateAuto && s.rate){ calc(); return; }
+    $("rateNote").textContent = "参考レートを取得しています…";
+    try {
+      const r = await fetch(`https://open.er-api.com/v6/latest/${s.cur}`);
+      const j = await r.json();
+      const v = j && j.rates && j.rates[s.home];
+      if (!v) throw 0;
+      const p = v >= 100 ? 2 : v >= 1 ? 4 : 6;
+      s.rate = String(+v.toFixed(p)); s.rateAuto = true;
+      $("rate").value = s.rate;
+      const d = new Date(j.time_last_update_unix * 1000);
+      $("rateNote").textContent = `${d.getMonth()+1}/${d.getDate()} 時点の参考レート。実際のレートに書き換えられます。`;
+    } catch {
+      $("rateNote").textContent = "参考レートを取得できませんでした。レートを入力してください。";
+    }
+    calc();
+  }
+
+  // ---- members
+  function renderMembers(){
+    $("members").innerHTML = s.members.map(m => `
+      <span class="chip"><span class="av" style="background:${color(m)}">${esc(initial(m))}</span>
+      <input value="${esc(m.name)}" data-m="${m.id}" aria-label="名前" maxlength="12">
+      ${s.members.length > 2 ? `<button type="button" data-rm="${m.id}" aria-label="${esc(m.name)}を削除">×</button>` : ""}</span>`).join("")
+      + `<button type="button" class="add" id="addMember">＋ 追加</button>`;
+    $("members").querySelectorAll("input").forEach(i => i.oninput = () => {
+      s.members.find(m => m.id == i.dataset.m).name = i.value;
+      i.previousElementSibling.textContent = initial({name:i.value});
+      renderPays(true); calc();
+    });
+    $("members").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => {
+      const id = +b.dataset.rm;
+      s.members = s.members.filter(m => m.id !== id);
+      s.pays.forEach(p => { if (p.who === id) p.who = s.members[0].id; });
+      renderMembers(); renderPays(); calc();
+    });
+    $("addMember").onclick = () => {
+      if (s.members.length >= 12) return;
+      s.members.push({id:++uid, name:`メンバー${s.members.length+1}`});
+      renderMembers(); renderPays(); calc();
+      const ins = $("members").querySelectorAll("input"); ins[ins.length-1].select();
+    };
+  }
+
+  // ---- payments
+  function renderPays(onlyNames){
+    if (onlyNames){
+      document.querySelectorAll("select[data-who]").forEach(sel => {
+        [...sel.options].forEach(o => { const m = s.members.find(m=>m.id==o.value); if (m) o.textContent = m.name || "?"; });
+      });
+      return;
+    }
+    const mopts = s.members.map(m => `<option value="${m.id}">${esc(m.name||"?")}</option>`).join("");
+    $("pays").innerHTML = s.pays.map(p => `
+      <div class="pay" data-p="${p.id}">
+        <div class="f-who"><label class="small">払った人</label><select data-who>${mopts}</select></div>
+        <div class="f-memo"><label class="small">内容(任意)</label><input data-memo value="${esc(p.memo)}" placeholder="例：タクシー" maxlength="30"></div>
+        <div class="f-amt"><label class="small">金額</label><div class="amt">
+          <input data-amt inputmode="decimal" value="${esc(p.amt)}" placeholder="0">
+          <select data-ccy aria-label="通貨"><option value="0">${s.cur}</option>${s.cur!==s.home?`<option value="1">${s.home}</option>`:""}</select></div></div>
+        <button type="button" class="del" aria-label="この支払いを削除">×</button>
+      </div>`).join("");
+    $("pays").querySelectorAll(".pay").forEach(row => {
+      const p = s.pays.find(p => p.id == row.dataset.p);
+      const who = row.querySelector("[data-who]"); who.value = p.who; who.onchange = () => { p.who = +who.value; calc(); };
+      const memo = row.querySelector("[data-memo]"); memo.oninput = () => { p.memo = memo.value; save(); };
+      const amt = row.querySelector("[data-amt]"); amt.oninput = () => { p.amt = amt.value; calc(); };
+      const ccy = row.querySelector("[data-ccy]"); ccy.value = p.inHome && s.cur!==s.home ? "1" : "0"; ccy.onchange = () => { p.inHome = ccy.value === "1"; calc(); };
+      row.querySelector(".del").onclick = () => { s.pays = s.pays.filter(x => x !== p); renderPays(); calc(); };
+    });
+  }
+  $("addPay").onclick = () => {
+    s.pays.push({id:++uid, who:s.members[0].id, memo:"", amt:"", inHome:false});
+    renderPays(); calc();
+    const rows = $("pays").querySelectorAll("[data-amt]"); rows[rows.length-1].focus();
+  };
+
+  // ---- calculation (in minor units of the settlement currency)
+  let lastText = "";
+  function calc(){
+    save();
+    const rate = num(s.rate), d = digits(s.home), unit = 10**d;
+    const paid = new Map(s.members.map(m => [m.id, 0]));
+    let total = 0, foreignTotal = 0;
+    for (const p of s.pays){
+      const a = num(p.amt); if (a <= 0) continue;
+      const home = (p.inHome || s.cur === s.home) ? a : a * rate;
+      if (!p.inHome) foreignTotal += a;
+      const minor = Math.round(home * unit);
+      paid.set(p.who, (paid.get(p.who) || 0) + minor);
+      total += minor;
+    }
+    const n = s.members.length, base = Math.floor(total / n);
+    let rem = total - base * n;
+    // give the leftover minor units to the members who paid most, so totals add up exactly
+    const order = [...s.members].sort((a,b) => paid.get(b.id) - paid.get(a.id));
+    const share = new Map(s.members.map(m => [m.id, base]));
+    for (const m of order){ if (rem <= 0) break; share.set(m.id, share.get(m.id) + 1); rem--; }
+    const bal = s.members.map(m => ({m, v: paid.get(m.id) - share.get(m.id)}));
+
+    $("total").textContent = fmt(total, s.home);
+    $("totalSub").textContent = total ? `合計 ・ 1人あたり 約${fmt(base, s.home)}` + (s.cur!==s.home && foreignTotal ? ` ・ 外貨分 ${fmt(Math.round(foreignTotal*10**digits(s.cur)), s.cur)}` : "") : "支払いを入力すると計算します";
+    $("people").innerHTML = bal.map(({m,v}) => `
+      <div class="person" style="--c:${color(m)}"><strong>${esc(m.name||"?")}</strong>
+      払った ${fmt(paid.get(m.id), s.home)}<br>負担 ${fmt(share.get(m.id), s.home)}<br>
+      <span class="bal ${v>0?"pos":v<0?"neg":""}">${v>0?"受け取る ":v<0?"支払う ":"精算なし "}${v?fmt(Math.abs(v), s.home):""}</span></div>`).join("");
+
+    // fewest transfers (greedy: largest debtor pays largest creditor)
+    const cr = bal.filter(b=>b.v>0).map(b=>({...b})), db = bal.filter(b=>b.v<0).map(b=>({...b, v:-b.v}));
+    const tr = [];
+    while (cr.length && db.length){
+      cr.sort((a,b)=>b.v-a.v); db.sort((a,b)=>b.v-a.v);
+      const c = cr[0], de = db[0], x = Math.min(c.v, de.v);
+      tr.push({from:de.m, to:c.m, x});
+      c.v -= x; de.v -= x;
+      if (!c.v) cr.shift(); if (!de.v) db.shift();
+    }
+    $("transfers").innerHTML = tr.length ? tr.map(t => `
+      <div class="transfer"><span class="av" style="background:${color(t.from)}">${esc(initial(t.from))}</span>
+      <span class="who">${esc(t.from.name||"?")} → ${esc(t.to.name||"?")}</span><span class="yen">${fmt(t.x, s.home)}</span></div>`).join("")
+      : `<p class="empty">${total ? "精算は必要ありません。" : "まだ支払いがありません。"}</p>`;
+
+    lastText = `【割り勘の精算】合計 ${fmt(total, s.home)}` + (s.cur!==s.home ? `（1 ${s.cur} = ${s.rate} ${s.home}）` : "") + "\n"
+      + (tr.length ? tr.map(t => `${t.from.name} → ${t.to.name}：${fmt(t.x, s.home)}`).join("\n") : "精算なし")
+      + "\n— Evenso 外貨の割り勘計算ツール https://akinasu-studio.github.io/kawase/calculator/";
+  }
+
+  function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("show"); setTimeout(()=>e.classList.remove("show"), 1600); }
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(lastText); toast("コピーしました"); } catch { toast("コピーできませんでした"); } };
+  $("reset").onclick = () => {
+    if (!confirm("入力内容を消して最初からやり直しますか？")) return;
+    const keep = {cur:s.cur, home:s.home, rate:s.rate, rateAuto:s.rateAuto};
+    s = Object.assign(defaults(), keep);
+    s.pays = [{id:++uid, who:s.members[0].id, memo:"", amt:"", inHome:false}];
+    renderMembers(); renderPays(); calc();
+  };
+
+  renderMembers(); renderPays(); fetchRate();
+})();
+</script>
+</body>
+</html>
