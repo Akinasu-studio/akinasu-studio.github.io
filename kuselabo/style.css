@@ -1,0 +1,20 @@
+:root { --paper:#F3F4EF; --sheet:#fff; --ink:#1F2A44; --ink2:#4A5570; --care:#3E6B8A; --rule:#D9DCE1; --hl:#F4D548; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+  line-height: 1.8; overflow-wrap: anywhere; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 56px; }
+a { color: var(--care); }
+.eyebrow { color: var(--care); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+h1 { font-size: 1.6rem; margin: .2em 0 .5em; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+h2 { font-size: 1.08rem; margin: 2em 0 .4em; }
+ul { padding-left: 1.2em; } li { margin: .3em 0; }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 18px; margin: 1em 0; }
+.lang { display: flex; gap: 14px; flex-wrap: wrap; font-size: .9rem; margin: 0 0 1.5em; }
+.other { margin-top: 3.5em; padding-top: 1.5em; border-top: 3px double var(--ink); }
+.date { margin-top: 2em; color: var(--ink2); font-size: .9em; }
+.back { margin-top: 2em; font-size: .9rem; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: start; border-bottom: 1px solid var(--rule); padding: 8px 6px; vertical-align: top; }
+mark { background: var(--hl); }

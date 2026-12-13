@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>あなたに合う癖の直し方 - クセラボ / Quirk Lab</title>
+  <meta name="description" content="爪かみ・髪をいじる・貧乏ゆすり・口ぐせなど30の癖から選び、4つの質問に答えると、研究で使われた方法をあなたに合う順番と具体例で出します。登録不要。">
+  <meta property="og:title" content="あなたに合う癖の直し方 - クセラボ">
+  <meta property="og:description" content="4つの質問で、研究で使われた方法をあなたに合う順番と具体例で。登録不要・1分。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akinasu-studio.github.io/kuselabo/">
+  <link rel="alternate" hreflang="x-default" href="https://akinasu-studio.github.io/kuselabo/">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: .4em 0 1.2em; }
+    .chip, .opt { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+    .chip:hover, .opt:hover { border-color: var(--ink); }
+    .opt { display: block; width: 100%; text-align: start; border-radius: 12px; padding: 14px 16px; margin: 8px 0; }
+    .group { font-size: .82rem; color: var(--ink2); margin: 1em 0 0; }
+    .muted { color: var(--ink2); font-size: .9rem; }
+    .stepcard { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+    .stepno { font-size: .78rem; color: var(--care); font-weight: 700; letter-spacing: .08em; }
+    .ex { border-top: 1px solid var(--rule); padding: 10px 0 4px; }
+    .ex b { display: block; }
+    .tag { display: inline-block; font-size: .75rem; border: 1px solid var(--care); color: var(--care); border-radius: 6px; padding: 0 6px; margin-inline-end: 6px; }
+    .why { font-size: .82rem; color: var(--ink2); }
+    .cta { display: block; text-align: center; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; border-radius: 12px; padding: 14px; margin: 18px 0 8px; }
+    .care { border-inline-start: 4px solid var(--care); background: var(--sheet); padding: 10px 14px; border-radius: 8px; font-size: .9rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button.link { font: inherit; background: none; border: 0; color: var(--care); cursor: pointer; padding: 0; text-decoration: underline; }
+    select { font: inherit; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); }
+    .bar { height: 4px; background: var(--rule); border-radius: 2px; margin: 8px 0 16px; } .bar i { display: block; height: 100%; background: var(--ink); border-radius: 2px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row">
+    <p class="eyebrow">クセラボ / Quirk Lab</p>
+    <select id="lang" aria-label="Language"></select>
+  </div>
+  <h1 id="title"></h1>
+  <p id="lead" class="muted"></p>
+  <main id="app"><p class="muted">…</p></main>
+  <p class="muted" id="note" style="margin-top:2em"></p>
+  <p class="back"><a id="privacy" href="privacy-policy.html"></a> ・ <a id="terms" href="terms.html"></a> ・ <a href="../">Akinasu Studio</a></p>
+</div>
+<script src="ui.js"></script>
+<script>
+const APP_URL = "https://apps.apple.com/app/id6845924453";
+const LANGS = Object.keys(KL_UI);
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && LANGS.includes(q)) return q;
+  for (const l of navigator.languages || [navigator.language]) {
+    const low = l.toLowerCase();
+    if (low.startsWith("zh")) return /tw|hk|mo|hant/.test(low) ? "zh-Hant" : "zh-Hans";
+    if (low.startsWith("pt")) return "pt-BR";
+    const base = low.split("-")[0];
+    if (LANGS.includes(base)) return base;
+  }
+  return "en";
+}
+let lang = pickLang(), D = null, U = KL_UI[lang];
+let habit = null, answers = [], qi = 0;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const S = (i) => D.strings[i];
+
+async function load() {
+  U = KL_UI[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = U.title + " - Quirk Lab";
+  $("title").textContent = U.title; $("lead").textContent = U.lead; $("note").textContent = U.note;
+  $("privacy").textContent = U.privacy; $("terms").textContent = U.terms;
+  D = await (await fetch("data/" + lang + ".json")).json();
+  const p = new URLSearchParams(location.search);
+  const h = p.get("h"), a = p.get("a");
+  if (h && D.results[h] && a && D.results[h][a]) { habit = h; answers = a.split(","); qi = answers.length; result(); }
+  else if (habit) { qi < 4 ? question() : result(); }
+  else pick();
+}
+function habitLabel(h) { for (const [, items] of D.groups) for (const [k, v] of items) if (k === h) return v; return h; }
+function pick() {
+  habit = null; answers = []; qi = 0;
+  let html = `<h2>${esc(U.pick)}</h2>`;
+  for (const [g, items] of D.groups) {
+    html += `<p class="group">${esc(g)}</p><div class="chips">` + items.map(([k, v]) => `<button class="chip" data-h="${esc(k)}">${esc(v)}</button>`).join("") + `</div>`;
+  }
+  $("app").innerHTML = html;
+  $("app").querySelectorAll(".chip").forEach((b) => b.onclick = () => { habit = b.dataset.h; question(); scrollTo(0, 0); });
+}
+function question() {
+  const q = D.questions[qi];
+  $("app").innerHTML = `<p class="muted">${esc(habitLabel(habit))}</p>
+    <div class="bar"><i style="width:${(qi / 4) * 100}%"></i></div>
+    <p class="stepno">${esc(U.q)} ${qi + 1}${U.of}4</p>
+    <h2 style="margin-top:.3em">${esc(q.text)}</h2><p class="muted">${esc(q.hint)}</p>
+    ${q.options.map((o) => `<button class="opt" data-o="${esc(o.id)}">${esc(o.label)}</button>`).join("")}
+    <p><button class="link" id="back">${esc(U.back)}</button></p>`;
+  $("app").querySelectorAll(".opt").forEach((b) => b.onclick = () => { answers[qi] = b.dataset.o; qi++; qi < 4 ? question() : result(); });
+  $("back").onclick = () => { if (qi === 0) pick(); else { qi--; question(); } };
+}
+function result() {
+  const key = answers.join(",");
+  const [kind, notes, steps] = D.results[habit][key];
+  const url = new URL(location.href); url.searchParams.set("lang", lang); url.searchParams.set("h", habit); url.searchParams.set("a", key);
+  history.replaceState(null, "", url);
+  const chosen = D.questions.map((q, i) => (q.options.find((o) => o.id === answers[i]) || {}).label).filter(Boolean);
+  let html = `<p class="muted">${esc(habitLabel(habit))} ・ ${esc(S(kind))}</p><h2>${esc(U.result)}</h2>`;
+  if (D.body.includes(habit)) html += `<p class="care">${esc(D.care)}</p>`;
+  steps.forEach(([method, title, reason, exs], i) => {
+    html += `<div class="stepcard"><p class="stepno">${esc(U.step)} ${i + 1}</p><h3 style="margin:.2em 0">${esc(S(title))}</h3><p class="muted">${esc(S(reason))}</p>`;
+    exs.slice(0, 4).forEach(([a, d, o, cite, why]) => {
+      html += `<div class="ex"><b>${esc(S(a))}</b><span class="muted">${esc(S(d))}</span><br>
+        <span class="tag">${esc(S(o))}${cite ? " · " + esc(cite) : ""}</span>${why.length ? `<span class="why">${esc(U.why)}: ${why.map((w) => esc(S(w))).join(" / ")}</span>` : ""}</div>`;
+    });
+    html += `</div>`;
+  });
+  notes.forEach((n) => html += `<p class="muted">${esc(S(n))}</p>`);
+  html += `<p class="muted">${esc(U.answers)}: ${chosen.map(esc).join(" / ")}</p>
+    <a class="cta" href="${APP_URL}">${esc(U.app)}</a><p class="muted">${esc(U.appNote)}</p>
+    <p class="row"><button class="link" id="again">${esc(U.again)}</button><button class="link" id="copy">${esc(U.share)}</button></p>`;
+  $("app").innerHTML = html;
+  $("again").onclick = () => { history.replaceState(null, "", location.pathname + "?lang=" + lang); pick(); scrollTo(0, 0); };
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(location.href); $("copy").textContent = U.copied; } catch (e) {} };
+}
+const sel = $("lang");
+sel.innerHTML = LANGS.map((l) => `<option value="${l}">${KL_LANG_NAMES[l]}</option>`).join("");
+sel.value = lang;
+sel.onchange = () => { lang = sel.value; const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); load(); };
+load();
+</script>
+</body>
+</html>
