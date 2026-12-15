@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "revision": 202612110745,
+ "revision": 202612151329,
  "themes": [
   {
    "id": "enogu",
@@ -5297,6 +5297,127 @@
       "pt": "Céu Fantástico",
       "zh": "夢幻夜空"
      }
+    }
+   ]
+  },
+  {
+   "id": "tenki",
+   "name": "天気の色",
+   "nameEn": "Weather Colors",
+   "icon": "⛅",
+   "addedAt": "2026-12-15",
+   "chunks": [
+    {
+     "no": 1,
+     "name": "晴れと虹",
+     "nameEn": "Clear Sky & Rainbow",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#4AA2DE",
+       "name": "快晴ブルー",
+       "nameEn": "Clear Sky Blue"
+      },
+      {
+       "hex": "#F5E049",
+       "name": "雷光イエロー",
+       "nameEn": "Lightning Yellow"
+      },
+      {
+       "hex": "#ED4035",
+       "name": "虹レッド",
+       "nameEn": "Rainbow Red"
+      },
+      {
+       "hex": "#50CC37",
+       "name": "虹グリーン",
+       "nameEn": "Rainbow Green"
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "虹のグラデーション",
+     "nameEn": "Rainbow Gradient",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#F88E15",
+       "name": "虹オレンジ",
+       "nameEn": "Rainbow Orange"
+      },
+      {
+       "hex": "#2978C7",
+       "name": "虹ブルー",
+       "nameEn": "Rainbow Blue"
+      },
+      {
+       "hex": "#7244A3",
+       "name": "虹パープル",
+       "nameEn": "Rainbow Purple"
+      },
+      {
+       "hex": "#DCE7F4",
+       "name": "霜ホワイト",
+       "nameEn": "Frost White"
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "name": "曇りと霧と雪",
+     "nameEn": "Clouds, Fog & Snow",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#EBEBEB",
+       "name": "薄曇りホワイト",
+       "nameEn": "Light Cloud White"
+      },
+      {
+       "hex": "#F0F0F0",
+       "name": "霧ホワイト",
+       "nameEn": "Fog White"
+      },
+      {
+       "hex": "#DCE3E8",
+       "name": "雪空グレー",
+       "nameEn": "Snow Sky Gray"
+      },
+      {
+       "hex": "#D8C3A5",
+       "name": "黄砂ベージュ",
+       "nameEn": "Dust Beige"
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "name": "雨と嵐",
+     "nameEn": "Rain & Storm",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#6E7B8B",
+       "name": "雨雲グレー",
+       "nameEn": "Rain Cloud Gray"
+      },
+      {
+       "hex": "#5C6E7F",
+       "name": "夕立ブルーグレー",
+       "nameEn": "Shower Blue Gray"
+      },
+      {
+       "hex": "#5F7F6B",
+       "name": "台風グリーングレー",
+       "nameEn": "Typhoon Green Gray"
+      },
+      {
+       "hex": "#F6CF15",
+       "name": "虹イエロー",
+       "nameEn": "Rainbow Yellow"
+      }
+     ]
     }
    ]
   },
