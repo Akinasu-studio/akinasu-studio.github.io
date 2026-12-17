@@ -1,35 +1,169 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Chromix Challenge</title>
-  <script>
-    // URLのdパラメータを取得してchromix://スキームで開く
-    const params = new URLSearchParams(window.location.search);
-    const d = params.get('d');
-    function openApp() {
-      if (d) {
-        window.location.href = 'chromix://challenge?d=' + encodeURIComponent(d);
-      }
-    }
-  </script>
-  <style>
-    body { font-family: sans-serif; text-align: center; padding: 40px; }
-    button {
-      background: #007AFF; color: white;
-      border: none; border-radius: 12px;
-      padding: 16px 32px; font-size: 18px;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chromix – Can you recreate this color?</title>
+<meta name="description" content="A friend sent you a color challenge. Mix colors to match the target — Chromix, the color mixing puzzle game.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-itunes-app" content="app-id=6762201673">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chromix">
+<meta property="og:title" content="Chromix – Can you recreate this color?">
+<meta property="og:description" content="A friend sent you a color challenge. Mix colors to match the target.">
+<meta property="og:image" content="https://akinasu-studio.github.io/images/chromix_icon_1024x1024.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://akinasu-studio.github.io/images/chromix_icon_1024x1024.png">
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #ffffff; --text: #1c1c1e; --sub: #6e6e73; --line: #e5e5ea; --accent: #007aff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000000; --card: #1c1c1e; --text: #f5f5f7; --sub: #a1a1a6; --line: #2c2c2e; --accent: #0a84ff; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans", sans-serif;
+    padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    display: flex; justify-content: center;
+  }
+  main { width: 100%; max-width: 440px; }
+  .brand { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; }
+  .brand img { width: 40px; height: 40px; border-radius: 9px; }
+  .brand span { font-weight: 700; font-size: 18px; letter-spacing: .2px; }
+  .card { background: var(--card); border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+  .swatch { height: 220px; background: #cccccc; }
+  .swatch.empty {
+    background: repeating-linear-gradient(45deg, var(--line), var(--line) 12px, transparent 12px, transparent 24px);
+  }
+  .body { padding: 20px 20px 22px; }
+  h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .meta li { font-size: 13px; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+  .lead { margin: 0 0 18px; color: var(--sub); line-height: 1.55; font-size: 15px; }
+  .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
+    border: 0; border-radius: 14px; padding: 15px 16px; font-size: 17px; font-weight: 600; font-family: inherit;
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.secondary { background: transparent; color: var(--accent); margin-top: 6px; }
+  .pitch { margin: 22px 4px 0; padding: 0; list-style: none; color: var(--sub); font-size: 14px; line-height: 1.6; }
+  .pitch li { padding-left: 1.2em; position: relative; }
+  .pitch li::before { content: "•"; position: absolute; left: 2px; color: var(--accent); }
+  footer { margin: 22px 4px 0; text-align: center; font-size: 12px; color: var(--sub); }
+  footer a { color: var(--sub); }
+</style>
 </head>
 <body>
-  <h2>Chromix 挑戦状</h2>
-  <p>アプリで挑戦状を受け取ります</p>
-  <button onclick="openApp()">アプリで開く</button>
-  <br><br>
-  <a href="https://apps.apple.com/jp/app/chromix/id6762201673">
-    アプリをダウンロード
-  </a>
+<main>
+  <div class="brand">
+    <img src="https://akinasu-studio.github.io/images/chromix_icon_1024x1024.png" alt="" width="40" height="40">
+    <span>Chromix</span>
+  </div>
+
+  <section class="card">
+    <div class="swatch empty" id="swatch" role="img" aria-label=""></div>
+    <div class="body">
+      <h1 id="headline"></h1>
+      <ul class="meta" id="meta"></ul>
+      <p class="lead" id="lead"></p>
+      <a class="btn primary" id="store" rel="noopener"></a>
+      <a class="btn secondary" id="open" href="#"></a>
+    </div>
+  </section>
+
+  <ul class="pitch" id="pitch"></ul>
+  <footer><a href="/chromix/privacy-policy">Privacy Policy</a></footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var STORE_URL = 'https://apps.apple.com/app/id6762201673?ct=challenge_web&mt=8';
+
+  // 表示言語: ?lang= で上書き、なければブラウザの言語。対応外は英語
+  var T = {
+    en: { head: 'Can you recreate this color?', headScore: 'Your friend scored {s} pts. Can you beat it?', lead: 'A friend sent you a color challenge. Mix colors in the app to match the target as closely as you can.', store: 'Download on the App Store', open: 'Already installed? Open in the app', easy: 'Easy', normal: 'Normal', hard: 'Hard', target: 'Target color', pitch: ['Mix colors to match the target — scored out of 100', 'A new Daily Challenge every day', 'Digital and real-paint mixing, plus a Color Book to collect'] },
+    ja: { head: 'この色を再現できる？', headScore: '友達は{s}点でした。超えられる？', lead: '友達から色の挑戦状が届きました。アプリで色を混ぜて、お題の色にできるだけ近づけてみましょう。', store: 'App Store でダウンロード', open: 'インストール済みの方はアプリで開く', easy: 'かんたん', normal: 'ふつう', hard: 'むずかしい', target: 'お題の色', pitch: ['色を混ぜてお題に近づける、100点満点の色彩感覚パズル', '毎日変わるデイリーチャレンジ', 'デジタルと絵の具、2つの混ぜ方と色図鑑'] },
+    ko: { head: '이 색을 재현할 수 있을까요?', headScore: '친구는 {s}점이었어요. 넘을 수 있나요?', lead: '친구가 색 도전장을 보냈어요. 앱에서 색을 섞어 목표 색에 최대한 가깝게 만들어 보세요.', store: 'App Store에서 다운로드', open: '이미 설치했다면 앱에서 열기', easy: '쉬움', normal: '보통', hard: '어려움', target: '목표 색', pitch: ['색을 섞어 목표 색을 맞추는 100점 만점 퍼즐', '매일 새로워지는 데일리 챌린지', '디지털과 물감, 두 가지 섞기와 색 도감'] },
+    zh: { head: '你能還原這個顏色嗎？', headScore: '朋友拿了 {s} 分，你能超越嗎？', lead: '朋友寄來了一份色彩挑戰。在 App 裡混合顏色，盡量接近目標色吧。', store: '前往 App Store 下載', open: '已安裝？在 App 中開啟', easy: '簡單', normal: '普通', hard: '困難', target: '目標色', pitch: ['混合顏色逼近目標色，滿分 100 分', '每天更新的每日挑戰', '數位與顏料兩種混色，還有色彩圖鑑'] },
+    es: { head: '¿Puedes recrear este color?', headScore: 'Tu amigo sacó {s} pts. ¿Puedes superarlo?', lead: 'Un amigo te envió un reto de color. Mezcla colores en la app para acercarte lo máximo posible al color objetivo.', store: 'Descargar en App Store', open: '¿Ya la tienes? Abrir en la app', easy: 'Fácil', normal: 'Normal', hard: 'Difícil', target: 'Color objetivo', pitch: ['Mezcla colores para igualar el objetivo, sobre 100 puntos', 'Un nuevo Desafío diario cada día', 'Mezcla digital y de pintura real, y un libro de colores'] },
+    pt: { head: 'Você consegue recriar esta cor?', headScore: 'Seu amigo fez {s} pts. Consegue superar?', lead: 'Um amigo enviou um desafio de cor. Misture cores no app para chegar o mais perto possível da cor-alvo.', store: 'Baixar na App Store', open: 'Já instalou? Abrir no app', easy: 'Fácil', normal: 'Normal', hard: 'Difícil', target: 'Cor-alvo', pitch: ['Misture cores para igualar o alvo, nota de 0 a 100', 'Um novo Desafio diário todo dia', 'Mistura digital e de tinta real, mais um livro de cores'] },
+    vi: { head: 'Bạn có tái tạo được màu này không?', headScore: 'Bạn của bạn được {s} điểm. Bạn vượt qua được không?', lead: 'Một người bạn đã gửi thử thách màu sắc. Hãy pha màu trong ứng dụng để gần với màu mục tiêu nhất có thể.', store: 'Tải trên App Store', open: 'Đã cài? Mở trong ứng dụng', easy: 'Dễ', normal: 'Thường', hard: 'Khó', target: 'Màu mục tiêu', pitch: ['Pha màu cho khớp mục tiêu, thang điểm 100', 'Thử thách hằng ngày mới mỗi ngày', 'Pha màu kỹ thuật số và sơn thật, cùng sổ màu'] },
+    fr: { head: 'Saurez-vous recréer cette couleur ?', headScore: 'Votre ami a obtenu {s} pts. Saurez-vous faire mieux ?', lead: 'Un ami vous envoie un défi de couleur. Mélangez les couleurs dans l’app pour vous rapprocher au maximum de la cible.', store: 'Télécharger sur l’App Store', open: 'Déjà installée ? Ouvrir dans l’app', easy: 'Facile', normal: 'Normal', hard: 'Difficile', target: 'Couleur cible', pitch: ['Mélangez les couleurs pour égaler la cible, noté sur 100', 'Un nouveau Défi du jour chaque jour', 'Mélange numérique et peinture réelle, plus un livre des couleurs'] },
+    de: { head: 'Kannst du diese Farbe nachmischen?', headScore: 'Dein Freund hat {s} Punkte erreicht. Schaffst du mehr?', lead: 'Ein Freund hat dir eine Farbherausforderung geschickt. Mische in der App Farben, um der Zielfarbe so nah wie möglich zu kommen.', store: 'Im App Store laden', open: 'Schon installiert? In der App öffnen', easy: 'Leicht', normal: 'Normal', hard: 'Schwer', target: 'Zielfarbe', pitch: ['Farben mischen und der Zielfarbe nahekommen, bis zu 100 Punkte', 'Jeden Tag eine neue tägliche Herausforderung', 'Digitales und echtes Farbmischen, dazu ein Farbbuch'] },
+    tr: { head: 'Bu rengi yeniden oluşturabilir misin?', headScore: 'Arkadaşın {s} puan aldı. Geçebilir misin?', lead: 'Bir arkadaşın sana renk meydan okuması gönderdi. Uygulamada renkleri karıştırarak hedef renge olabildiğince yaklaş.', store: 'App Store’dan indir', open: 'Zaten yüklü mü? Uygulamada aç', easy: 'Kolay', normal: 'Normal', hard: 'Zor', target: 'Hedef renk', pitch: ['Renkleri karıştırıp hedefe yaklaş, 100 üzerinden puan', 'Her gün yeni bir Günlük Meydan Okuma', 'Dijital ve gerçek boya karışımı, bir de renk defteri'] }
+  };
+
+  function pickLang() {
+    var q = new URLSearchParams(location.search).get('lang');
+    var list = q ? [q] : (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i]).toLowerCase();
+      if (l.indexOf('zh') === 0) return 'zh';
+      var base = l.split('-')[0];
+      if (T[base]) return base;
+    }
+    return 'en';
+  }
+
+  // お題: d = base64url("RRGGBB,difficulty")。厳密に検証し、画面へは textContent と style だけで出す
+  function parseChallenge() {
+    var p = new URLSearchParams(location.search);
+    var d = p.get('d');
+    var out = { hex: null, diff: null, score: null, d: null };
+    if (d) {
+      try {
+        var b64 = d.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        var parts = atob(b64).split(',');
+        if (/^[0-9A-Fa-f]{6}$/.test(parts[0])) {
+          out.hex = '#' + parts[0].toUpperCase();
+          out.d = d;
+          if (/^(easy|normal|hard)$/.test(parts[1] || '')) out.diff = parts[1];
+        }
+      } catch (e) { /* 不正な値は無視して汎用の表示にする */ }
+    }
+    var s = parseInt(p.get('s'), 10);
+    if (out.hex && s >= 0 && s <= 100) out.score = s;
+    return out;
+  }
+
+  var L = T[pickLang()];
+  var c = parseChallenge();
+  document.documentElement.lang = pickLang() === 'zh' ? 'zh-Hant' : pickLang();
+
+  var title = c.score !== null ? L.headScore.replace('{s}', c.score) : L.head;
+  document.getElementById('headline').textContent = title;
+  document.title = 'Chromix – ' + L.head;
+  document.getElementById('lead').textContent = L.lead;
+
+  var swatch = document.getElementById('swatch');
+  if (c.hex) {
+    swatch.style.background = c.hex;
+    swatch.className = 'swatch';
+    swatch.setAttribute('aria-label', L.target + ' ' + c.hex);
+  }
+  var meta = document.getElementById('meta');
+  function chip(t) { var li = document.createElement('li'); li.textContent = t; meta.appendChild(li); }
+  if (c.hex) chip(L.target + ' ' + c.hex);
+  if (c.diff) chip(L[c.diff]);
+  if (!meta.children.length) meta.style.display = 'none';
+
+  var store = document.getElementById('store');
+  store.textContent = L.store;
+  store.href = STORE_URL;
+  var open = document.getElementById('open');
+  open.textContent = L.open;
+  open.href = c.d ? 'chromix://challenge?d=' + encodeURIComponent(c.d) : 'chromix://';
+
+  var pitch = document.getElementById('pitch');
+  L.pitch.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; pitch.appendChild(li); });
+})();
+</script>
 </body>
 </html>
