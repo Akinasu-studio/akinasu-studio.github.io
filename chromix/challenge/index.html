@@ -83,7 +83,11 @@
 <script>
 (function () {
   'use strict';
-  var STORE_URL = 'https://apps.apple.com/app/id6762201673?ct=challenge_web&mt=8';
+  // 共有の種類(src)をキャンペーン値(ct)にして、App Store Connect の流入元で数える。
+  // 英小文字と_だけ通す。無い・不正なときは種類不明として扱う
+  var srcRaw = new URLSearchParams(location.search).get('src') || '';
+  var src = /^[a-z_]{1,20}$/.test(srcRaw) ? srcRaw : 'unknown';
+  var STORE_URL = 'https://apps.apple.com/app/id6762201673?ct=share_' + src + '&mt=8';
 
   // 表示言語: ?lang= で上書き、なければブラウザの言語。対応外は英語
   var T = {
