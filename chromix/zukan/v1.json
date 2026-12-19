@@ -1,12 +1,18 @@
 {
  "schema": 1,
- "revision": 202612151329,
+ "revision": 202612191904,
  "themes": [
   {
    "id": "enogu",
    "name": "絵の具セット",
    "nameEn": "Paint Set",
    "icon": "🎨",
+   "i18n": {
+    "es": "Set de pintura",
+    "ko": "물감 세트",
+    "pt": "Kit de Tintas",
+    "zh": "顏料組"
+   },
    "chunks": [
     {
      "no": 1,
@@ -240,19 +246,19 @@
       "zh": "陰影與收尾色"
      }
     }
-   ],
-   "i18n": {
-    "es": "Set de pintura",
-    "ko": "물감 세트",
-    "pt": "Kit de Tintas",
-    "zh": "顏料組"
-   }
+   ]
   },
   {
    "id": "dentou",
    "name": "日本の伝統色",
    "nameEn": "Traditional Japanese Colors",
    "icon": "🏯",
+   "i18n": {
+    "es": "Japón clásico",
+    "ko": "일본 전통색",
+    "pt": "Cores do Japão",
+    "zh": "日本傳統色"
+   },
    "chunks": [
     {
      "no": 1,
@@ -776,19 +782,19 @@
       "zh": "難以分辨"
      }
     }
-   ],
-   "i18n": {
-    "es": "Japón clásico",
-    "ko": "일본 전통색",
-    "pt": "Cores do Japão",
-    "zh": "日本傳統色"
-   }
+   ]
   },
   {
    "id": "hana",
    "name": "花の色",
    "nameEn": "Flower Colors",
    "icon": "🌺",
+   "i18n": {
+    "es": "Flores",
+    "ko": "꽃의 색",
+    "pt": "Flores",
+    "zh": "花卉色彩"
+   },
    "chunks": [
     {
      "no": 1,
@@ -1022,19 +1028,19 @@
       "zh": "冷色與紫色"
      }
     }
-   ],
-   "i18n": {
-    "es": "Flores",
-    "ko": "꽃의 색",
-    "pt": "Flores",
-    "zh": "花卉色彩"
-   }
+   ]
   },
   {
    "id": "houseki",
    "name": "宝石の色",
    "nameEn": "Gemstone Colors",
    "icon": "💎",
+   "i18n": {
+    "es": "Gemas",
+    "ko": "보석의 색",
+    "pt": "Gemas",
+    "zh": "寶石色彩"
+   },
    "chunks": [
     {
      "no": 1,
@@ -1268,19 +1274,19 @@
       "zh": "暗色寶石"
      }
     }
-   ],
-   "i18n": {
-    "es": "Gemas",
-    "ko": "보석의 색",
-    "pt": "Gemas",
-    "zh": "寶石色彩"
-   }
+   ]
   },
   {
    "id": "kokki",
    "name": "世界の国旗色",
    "nameEn": "World Flag Colors",
    "icon": "🌍",
+   "i18n": {
+    "es": "Banderas",
+    "ko": "세계 국기색",
+    "pt": "Bandeiras",
+    "zh": "世界國旗色"
+   },
    "chunks": [
     {
      "no": 1,
@@ -1514,19 +1520,19 @@
       "zh": "中東力量"
      }
     }
-   ],
-   "i18n": {
-    "es": "Banderas",
-    "ko": "세계 국기색",
-    "pt": "Bandeiras",
-    "zh": "世界國旗色"
-   }
+   ]
   },
   {
    "id": "tabemono",
    "name": "食べ物の色",
    "nameEn": "Food Colors",
    "icon": "🍽️",
+   "i18n": {
+    "es": "Comida",
+    "ko": "음식의 색",
+    "pt": "Comidas",
+    "zh": "食物色彩"
+   },
    "chunks": [
     {
      "no": 1,
@@ -1760,19 +1766,19 @@
       "zh": "香料色調"
      }
     }
-   ],
-   "i18n": {
-    "es": "Comida",
-    "ko": "음식의 색",
-    "pt": "Comidas",
-    "zh": "食物色彩"
-   }
+   ]
   },
   {
    "id": "soraumi",
    "name": "空と海の色",
    "nameEn": "Sky & Sea Colors",
    "icon": "🌅",
+   "i18n": {
+    "es": "Cielo y mar",
+    "ko": "하늘과 바다",
+    "pt": "Céu e Mar",
+    "zh": "天空與海洋色"
+   },
    "chunks": [
     {
      "no": 1,
@@ -2006,19 +2012,19 @@
       "zh": "夜空與珊瑚礁"
      }
     }
-   ],
-   "i18n": {
-    "es": "Cielo y mar",
-    "ko": "하늘과 바다",
-    "pt": "Céu e Mar",
-    "zh": "天空與海洋色"
-   }
+   ]
   },
   {
    "id": "europe",
    "name": "ヨーロッパ建築の色",
    "nameEn": "European Architecture",
    "icon": "🏛️",
+   "i18n": {
+    "es": "Arq. europea",
+    "ko": "유럽 건축",
+    "pt": "Arq. Europeia",
+    "zh": "歐洲建築"
+   },
    "chunks": [
     {
      "no": 1,
@@ -2252,19 +2258,19 @@
       "zh": "要塞城牆"
      }
     }
-   ],
-   "i18n": {
-    "es": "Arq. europea",
-    "ko": "유럽 건축",
-    "pt": "Arq. Europeia",
-    "zh": "歐洲建築"
-   }
+   ]
   },
   {
    "id": "dobutsu",
    "name": "昆虫・動物の色",
    "nameEn": "Animal & Insect Colors",
    "icon": "🦋",
+   "i18n": {
+    "es": "Fauna y bichos",
+    "ko": "곤충·동물",
+    "pt": "Bichos/Insetos",
+    "zh": "動物與昆蟲色"
+   },
    "chunks": [
     {
      "no": 1,
@@ -2556,19 +2562,19 @@
       "zh": "熱帶與深海"
      }
     }
-   ],
-   "i18n": {
-    "es": "Fauna y bichos",
-    "ko": "곤충·동물",
-    "pt": "Bichos/Insetos",
-    "zh": "動物與昆蟲色"
-   }
+   ]
   },
   {
    "id": "cafe",
    "name": "カフェの色",
    "nameEn": "Café Colors",
    "icon": "☕",
+   "i18n": {
+    "es": "Café",
+    "ko": "카페의 색",
+    "pt": "Cafeteria",
+    "zh": "咖啡館色彩"
+   },
    "chunks": [
     {
      "no": 1,
@@ -2802,19 +2808,19 @@
       "zh": "深焙"
      }
     }
-   ],
-   "i18n": {
-    "es": "Café",
-    "ko": "카페의 색",
-    "pt": "Cafeteria",
-    "zh": "咖啡館色彩"
-   }
+   ]
   },
   {
    "id": "kyoto",
    "name": "京都の四季",
    "nameEn": "Kyoto Seasons",
    "icon": "🌸",
+   "i18n": {
+    "es": "Kioto estacional",
+    "ko": "교토의 사계절",
+    "pt": "Quioto Sazonal",
+    "zh": "京都四季"
+   },
    "chunks": [
     {
      "no": 1,
@@ -3048,19 +3054,19 @@
       "zh": "京都冬夜"
      }
     }
-   ],
-   "i18n": {
-    "es": "Kioto estacional",
-    "ko": "교토의 사계절",
-    "pt": "Quioto Sazonal",
-    "zh": "京都四季"
-   }
+   ]
   },
   {
    "id": "kodomo",
    "name": "こどもの日の色",
    "nameEn": "Children's Day Colors",
    "icon": "🎏",
+   "i18n": {
+    "es": "Día del Niño",
+    "ko": "어린이날의 색",
+    "pt": "Dia da Criança",
+    "zh": "日本兒童節色彩"
+   },
    "chunks": [
     {
      "no": 1,
@@ -3294,19 +3300,19 @@
       "zh": "鯉魚與旗幟"
      }
     }
-   ],
-   "i18n": {
-    "es": "Día del Niño",
-    "ko": "어린이날의 색",
-    "pt": "Dia da Criança",
-    "zh": "日本兒童節色彩"
-   }
+   ]
   },
   {
    "id": "sushi",
    "name": "寿司ネタ",
    "nameEn": "Sushi Colors",
    "icon": "🍣",
+   "i18n": {
+    "es": "Sushi",
+    "ko": "초밥 재료",
+    "pt": "Sushi",
+    "zh": "壽司色彩"
+   },
    "chunks": [
     {
      "no": 1,
@@ -3540,19 +3546,19 @@
       "zh": "佐料與收尾"
      }
     }
-   ],
-   "i18n": {
-    "es": "Sushi",
-    "ko": "초밥 재료",
-    "pt": "Sushi",
-    "zh": "壽司色彩"
-   }
+   ]
   },
   {
    "id": "wc2026",
    "name": "W杯2026ユニフォーム",
    "nameEn": "World Cup 2026 Kits",
    "icon": "⚽",
+   "i18n": {
+    "es": "Mundial 2026",
+    "ko": "월드컵 2026 유니폼",
+    "pt": "Copa 2026",
+    "zh": "2026 世足球衣"
+   },
    "chunks": [
     {
      "no": 1,
@@ -4250,13 +4256,7 @@
       "zh": "L 組"
      }
     }
-   ],
-   "i18n": {
-    "es": "Mundial 2026",
-    "ko": "월드컵 2026 유니폼",
-    "pt": "Copa 2026",
-    "zh": "2026 世足球衣"
-   }
+   ]
   },
   {
    "id": "bird",
@@ -6880,6 +6880,127 @@
        "hex": "#2A4A7A",
        "name": "織物の藍",
        "nameEn": "Weaving Indigo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mexico",
+   "name": "メキシコの色",
+   "nameEn": "Mexico Colors",
+   "icon": "🌮",
+   "addedAt": "2026-12-20",
+   "chunks": [
+    {
+     "no": 1,
+     "name": "青い家と陶器",
+     "nameEn": "Blue House & Talavera",
+     "free": true,
+     "colors": [
+      {
+       "hex": "#2E5EAA",
+       "name": "青い家の青",
+       "nameEn": "Blue House"
+      },
+      {
+       "hex": "#6FA8DC",
+       "name": "陶器の水色",
+       "nameEn": "Talavera Light Blue"
+      },
+      {
+       "hex": "#EBE9E4",
+       "name": "陶器の白",
+       "nameEn": "Talavera White"
+      },
+      {
+       "hex": "#E8B93C",
+       "name": "陶器の黄",
+       "nameEn": "Talavera Yellow"
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "死者の日",
+     "nameEn": "Day of the Dead",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#F99B16",
+       "name": "マリーゴールド",
+       "nameEn": "Marigold"
+      },
+      {
+       "hex": "#7A3E9A",
+       "name": "カラベラの紫",
+       "nameEn": "Calavera Purple"
+      },
+      {
+       "hex": "#F5B96B",
+       "name": "ろうそくの光",
+       "nameEn": "Candle Glow"
+      },
+      {
+       "hex": "#B8793F",
+       "name": "死者のパンの茶",
+       "nameEn": "Pan de Muerto"
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "name": "お祭りと飾り",
+     "nameEn": "Fiesta",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#EB3581",
+       "name": "ピニャータのピンク",
+       "nameEn": "Pinata Pink"
+      },
+      {
+       "hex": "#3FB86A",
+       "name": "ピニャータの緑",
+       "nameEn": "Pinata Green"
+      },
+      {
+       "hex": "#1FB5B0",
+       "name": "切り紙の青緑",
+       "nameEn": "Papel Picado Turquoise"
+      },
+      {
+       "hex": "#F5D03C",
+       "name": "切り紙の黄",
+       "nameEn": "Papel Picado Yellow"
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "name": "食卓",
+     "nameEn": "Table",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#B72E24",
+       "name": "チリの赤",
+       "nameEn": "Chile Red"
+      },
+      {
+       "hex": "#A5D63F",
+       "name": "ライム",
+       "nameEn": "Lime"
+      },
+      {
+       "hex": "#5E7F2C",
+       "name": "アボカド",
+       "nameEn": "Avocado"
+      },
+      {
+       "hex": "#E6CF9A",
+       "name": "トルティーヤ",
+       "nameEn": "Tortilla"
       }
      ]
     }
