@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>プライバシーポリシー - ピンログ / PinLog</title>
+  <title>プライバシーポリシー - タップフラッグ / Tapflag</title>
   <meta name="robots" content="index, follow">
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 20px; color: #1a1a1a; line-height: 1.8; }
@@ -21,7 +21,7 @@
   <p class="lang">日本語 | <a href="#en">English</a></p>
 
   <h1>プライバシーポリシー</h1>
-  <p>ピンログ（以下「本アプリ」）のプライバシーポリシーです。本アプリは iPhone と Apple Watch で動作します。ご利用の前に、必ずご一読ください。</p>
+  <p>タップフラッグ（旧称ピンログ。以下「本アプリ」）のプライバシーポリシーです。本アプリは iPhone と Apple Watch で動作します。ご利用の前に、必ずご一読ください。</p>
 
   <div class="notice">
     <strong>要点：</strong>本アプリは、アカウント登録を必要とせず、開発者のサーバーへ位置情報・メモ等を送信せず、広告や第三者の解析ツールも含みません。記録データはお使いの端末内にのみ保存されます。
@@ -29,14 +29,16 @@
 
   <h2>取得する情報</h2>
   <p>本アプリは、氏名・住所・メールアドレス等の個人情報を取得しません。</p>
-  <p><strong>位置情報：</strong>Apple Watch の「現在地を記録」ボタンを押したときに限り、その時点の現在地（緯度・経度・精度・時刻）を取得します。アプリを開いている間のみ位置情報を受け取り、バックグラウンドで継続的に位置を追跡することはありません。</p>
+  <p><strong>位置情報：</strong>Apple Watch の「現在地を記録」ボタンを押したときに限り、その時点の現在地（緯度・経度・精度・時刻）を取得します。この操作では、アプリを開いている間のみ位置情報を受け取ります。継続的な位置の記録は、次の「経路の記録」をご自身で開始したときだけ行います。</p>
   <p><strong>iPhone の位置情報（ハンズフリー記録）：</strong>Siri・ショートカット・アクションボタンで記録を求めたときに限り、iPhone の現在地を1回取得して保存します。継続的な追跡は行いません。</p>
+  <p><strong>経路の記録：</strong>お客様が開始してから停止するまで（または設定した時間まで）の間だけ、アプリが裏にあるときも iPhone の位置を記録します。記録した経路は端末内に保存します。</p>
+  <p><strong>写真：</strong>記録に写真を付けるのは、お客様がライブラリから選んだ場合か、カメラで撮った場合だけです。ライブラリは選んだ写真だけを読み込みます。</p>
   <p><strong>ヘルスケア（ワークアウトのルート）：</strong>お客様が「ワークアウトのルートを表示」または「走破マップ」を使ったときに限り、「ヘルスケア」に保存されたワークアウトとそのルートを読み取り、地図に表示します。走破マップでは、ルートを約30m四方のマス目ごとの通過回数に集計した結果のみを端末内に保存します（ルートそのものは保存しません。バックアップファイルにも含まれません）。読み取りのみで、ヘルスケアへの書き込み、端末外への送信、広告やマーケティングへの利用は一切行いません。</p>
   <p><strong>ヘルスケア（歩数・移動距離）：</strong>Apple Watch の文字盤のコンプリケーションで「歩数」「徒歩・ランの距離」「自転車の距離」を表示するよう設定した場合、その日の合計値を「ヘルスケア」から読み取り、表示にのみ使用します。保存・端末外への送信は行いません。</p>
 
   <h2>データの保存と転送</h2>
   <ul>
-    <li>記録した位置、タイトル、メモ、カテゴリ、お気に入り設定は、Apple Watch と iPhone の端末内にのみ保存されます。</li>
+    <li>記録した位置、タイトル、メモ、カテゴリ、お気に入り設定、住所、写真は、Apple Watch と iPhone の端末内にのみ保存されます。</li>
     <li>Apple Watch から iPhone へのデータ転送は、Apple の WatchConnectivity により、ペアリング済みの端末間でのみ行われます。</li>
     <li>これらのデータが、開発者または第三者のサーバーへ送信されることはありません。</li>
     <li>アプリを削除すると、端末内のデータも削除されます。iCloud 等によるバックアップ・同期機能は本アプリにはありません。</li>
@@ -44,6 +46,9 @@
 
   <h2>地図の表示について</h2>
   <p>本アプリは地図の表示に Apple Maps（MapKit）を使用します。地図の表示にあたり、Apple が地図データの提供のために情報を処理する場合があります。詳細は <a href="https://www.apple.com/legal/privacy/jp/" target="_blank" rel="noopener">Apple のプライバシーポリシー</a>をご確認ください。</p>
+
+  <h2>住所の自動取得</h2>
+  <p>記録した場所の住所を表示するため、記録の座標を Apple の地図サービスに自動で送ります。処理は Apple のサービスで行われ、得られた住所は端末内に保存します。開発者には送信されません。</p>
 
   <h2>近くのスポット候補</h2>
   <p>「近くのスポット候補から選ぶ」を使ったときに限り、記録地点の座標を Apple Maps（MapKit）の検索機能に渡し、周辺の店舗・施設を取得します。検索は Apple のサービスで処理されます。</p>
@@ -55,7 +60,7 @@
   <p>CSV・GPX の書き出しは、お客様が操作したときにだけ端末内でファイルを作成し、iOS の共有シートに渡します。ファイルが自動でアップロードされることはなく、共有先はお客様が選択します。</p>
 
   <h2>バックアップの書き出し・読み込み</h2>
-  <p>バックアップは、お客様が操作したときにだけ、全記録とカスタムカテゴリを1つのファイルとして端末内に作成し、iOS の共有シートに渡します。保存先（ファイルアプリ、AirDrop など）はお客様が選択します。読み込みは、お客様が選んだファイルからのみ行います。開発者がバックアップを預かることはありません。バックアップファイルには位置情報が含まれるため、取り扱いにご注意ください。</p>
+  <p>バックアップは、お客様が操作したときにだけ、全記録（写真を含む）とカスタムカテゴリを1つのファイルとして端末内に作成し、iOS の共有シートに渡します。保存先（ファイルアプリ、AirDrop など）はお客様が選択します。読み込みは、お客様が選んだファイルからのみ行います。開発者がバックアップを預かることはありません。バックアップファイルには位置情報と写真が含まれるため、取り扱いにご注意ください。</p>
 
   <h2>アプリ内課金について</h2>
   <div class="notice">
@@ -87,12 +92,12 @@
   <h2>改定について</h2>
   <p>本ポリシーは、必要に応じて改定することがあります。変更はこのページに掲載します。</p>
 
-  <p class="updated">最終更新日：2026年10月23日</p>
+  <p class="updated">最終更新日：2026年12月19日</p>
 
   <hr style="margin: 3em 0;">
 
   <h1 id="en">Privacy Policy</h1>
-  <p>This is the privacy policy for PinLog ("the App"), which runs on iPhone and Apple Watch.</p>
+  <p>This is the privacy policy for Tapflag, formerly PinLog ("the App"), which runs on iPhone and Apple Watch.</p>
 
   <div class="notice">
     <strong>Summary:</strong> The App requires no account, does not send your locations or notes to the developer's servers, and contains no ads or third-party analytics. Your data stays on your devices.
@@ -100,14 +105,16 @@
 
   <h2>Information we collect</h2>
   <p>The App does not collect personal information such as your name, address, or email address.</p>
-  <p><strong>Location:</strong> The App reads your current location (latitude, longitude, accuracy, and time) only when you tap the "Record" button on Apple Watch. Location updates are received only while the app is in the foreground; the App does not track your location continuously in the background. </p>
+  <p><strong>Location:</strong> The App reads your current location (latitude, longitude, accuracy, and time) only when you tap the "Record" button on Apple Watch. For this, location updates are received only while the app is in the foreground. Continuous location recording happens only when you start route recording, described below.</p>
   <p><strong>iPhone location (hands-free recording):</strong> Only when you ask to record via Siri, Shortcuts, or the Action button, the App reads your iPhone's current location once and saves it. No continuous tracking.</p>
+  <p><strong>Route recording:</strong> Only from the moment you start it until you stop it (or the time limit you set), the App records your iPhone's location, including while in the background. Routes are stored on your device.</p>
+  <p><strong>Photos:</strong> A photo is attached to a record only when you pick it from your library or take it with the camera. From the library, only the photos you select are read.</p>
   <p><strong>Health (workout routes):</strong> Only when you use "Show workout route" or the Exploration Map, the App reads workouts and their routes stored in the Health app and displays them on the map. For the Exploration Map, only per-cell pass counts (cells of about 30 m) are stored on your device; the routes themselves are not stored and are not included in backup files. Read-only: the App never writes to Health, never sends this data off your device, and never uses it for advertising or marketing.</p>
   <p><strong>Health (steps and distance):</strong> If you set the watch face complication to show steps, walking/running distance, or cycling distance, the App reads today's totals from the Health app solely to display them. They are not stored or sent off your device.</p>
 
   <h2>Storage and transfer</h2>
   <ul>
-    <li>Recorded places, titles, notes, categories, and favorites are stored only on your Apple Watch and iPhone.</li>
+    <li>Recorded places, titles, notes, categories, favorites, addresses, and photos are stored only on your Apple Watch and iPhone.</li>
     <li>Records are transferred from Apple Watch to iPhone using Apple's WatchConnectivity, only between your paired devices.</li>
     <li>This data is never sent to the developer or to any third-party server.</li>
     <li>Deleting the app deletes its data from the device. The App has no iCloud sync or cloud backup feature.</li>
@@ -115,6 +122,9 @@
 
   <h2>Maps</h2>
   <p>The App uses Apple Maps (MapKit) to display maps. Apple may process information to provide map data. See <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</p>
+
+  <h2>Automatic addresses</h2>
+  <p>To show the address of a recorded place, the App automatically sends the record's coordinates to Apple's map service. It is processed by Apple, and the resulting address is stored on your device. Nothing is sent to the developer.</p>
 
   <h2>Nearby place suggestions</h2>
   <p>Only when you use "Choose from nearby places", the record's coordinates are passed to Apple Maps (MapKit) search to find nearby shops and places. The search is processed by Apple.</p>
@@ -126,7 +136,7 @@
   <p>CSV and GPX files are created on your device only when you request an export and are handed to the iOS share sheet. Files are never uploaded automatically; you choose where to share them.</p>
 
   <h2>Backup export and import</h2>
-  <p>A backup file containing all records and custom categories is created on your device only when you request it, and is handed to the iOS share sheet; you choose where to save it (Files, AirDrop, etc.). Import reads only the file you select. The developer never stores your backups. Backup files contain location data, so please handle them with care.</p>
+  <p>A backup file containing all records (including photos) and custom categories is created on your device only when you request it, and is handed to the iOS share sheet; you choose where to save it (Files, AirDrop, etc.). Import reads only the file you select. The developer never stores your backups. Backup files contain location data and photos, so please handle them with care.</p>
 
   <h2>In-app purchase</h2>
   <ul>
@@ -150,7 +160,7 @@
   <h2>Changes to this policy</h2>
   <p>We may update this policy as needed. Changes will be posted on this page.</p>
 
-  <p class="updated">Last updated: October 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
 </body>
 </html>
