@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "revision": 202612191904,
+ "revision": 202612201914,
  "themes": [
   {
    "id": "enogu",
@@ -7243,6 +7243,127 @@
        "hex": "#5A3A26",
        "name": "コナコーヒー",
        "nameEn": "Kona Coffee"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "miami",
+   "name": "マイアミ・アールデコの色",
+   "nameEn": "Miami Art Deco Colors",
+   "icon": "🦩",
+   "addedAt": "2026-12-21",
+   "chunks": [
+    {
+     "no": 1,
+     "name": "パステルの外壁",
+     "nameEn": "Pastel Facades",
+     "free": true,
+     "colors": [
+      {
+       "hex": "#A0E4CB",
+       "name": "ミントグリーン",
+       "nameEn": "Mint Green"
+      },
+      {
+       "hex": "#FA9E85",
+       "name": "サーモンピンク",
+       "nameEn": "Salmon Pink"
+      },
+      {
+       "hex": "#45D1C3",
+       "name": "サウスビーチ・ターコイズ",
+       "nameEn": "South Beach Turquoise"
+      },
+      {
+       "hex": "#FFEFA6",
+       "name": "クリームイエロー",
+       "nameEn": "Cream Yellow"
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "海風のパステル",
+     "nameEn": "Ocean Breeze Pastels",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#91D3EF",
+       "name": "ベビーブルー",
+       "nameEn": "Baby Blue"
+      },
+      {
+       "hex": "#77D9C7",
+       "name": "アクアマリン",
+       "nameEn": "Aquamarine"
+      },
+      {
+       "hex": "#C4B0E3",
+       "name": "ラベンダー",
+       "nameEn": "Lavender"
+      },
+      {
+       "hex": "#FDC59C",
+       "name": "ピーチ",
+       "nameEn": "Peach"
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "name": "ネオンの縁取り",
+     "nameEn": "Neon Trim",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#F55F9E",
+       "name": "フラミンゴピンク",
+       "nameEn": "Flamingo Pink"
+      },
+      {
+       "hex": "#059FE6",
+       "name": "ネオンブルー",
+       "nameEn": "Neon Blue"
+      },
+      {
+       "hex": "#F45A5F",
+       "name": "コーラル",
+       "nameEn": "Coral"
+      },
+      {
+       "hex": "#FFE357",
+       "name": "サンライトイエロー",
+       "nameEn": "Sunlight Yellow"
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "name": "南国の夕景",
+     "nameEn": "Tropical Sunset",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#FB9944",
+       "name": "マンゴー",
+       "nameEn": "Mango"
+      },
+      {
+       "hex": "#F77DA4",
+       "name": "サンセットピンク",
+       "nameEn": "Sunset Pink"
+      },
+      {
+       "hex": "#2C9666",
+       "name": "ヤシの葉",
+       "nameEn": "Palm Green"
+      },
+      {
+       "hex": "#0A6681",
+       "name": "ディープシー",
+       "nameEn": "Deep Sea"
       }
      ]
     }
