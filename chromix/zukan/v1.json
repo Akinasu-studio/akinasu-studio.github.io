@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "revision": 202612201914,
+ "revision": 202612222047,
  "themes": [
   {
    "id": "enogu",
@@ -13,6 +13,7 @@
     "pt": "Kit de Tintas",
     "zh": "顏料組"
    },
+   "nurie": "c5fc7b27c045",
    "chunks": [
     {
      "no": 1,
@@ -259,6 +260,7 @@
     "pt": "Cores do Japão",
     "zh": "日本傳統色"
    },
+   "nurie": "ca79b99c97a5",
    "chunks": [
     {
      "no": 1,
@@ -795,6 +797,7 @@
     "pt": "Flores",
     "zh": "花卉色彩"
    },
+   "nurie": "8330eb8edec0",
    "chunks": [
     {
      "no": 1,
@@ -1041,6 +1044,7 @@
     "pt": "Gemas",
     "zh": "寶石色彩"
    },
+   "nurie": "26cfeaab333a",
    "chunks": [
     {
      "no": 1,
@@ -1287,6 +1291,7 @@
     "pt": "Bandeiras",
     "zh": "世界國旗色"
    },
+   "nurie": "b63435ccc701",
    "chunks": [
     {
      "no": 1,
@@ -1533,6 +1538,7 @@
     "pt": "Comidas",
     "zh": "食物色彩"
    },
+   "nurie": "1bfed7cb9996",
    "chunks": [
     {
      "no": 1,
@@ -1779,6 +1785,7 @@
     "pt": "Céu e Mar",
     "zh": "天空與海洋色"
    },
+   "nurie": "fe64de50c778",
    "chunks": [
     {
      "no": 1,
@@ -2025,6 +2032,7 @@
     "pt": "Arq. Europeia",
     "zh": "歐洲建築"
    },
+   "nurie": "9ade05e84c09",
    "chunks": [
     {
      "no": 1,
@@ -2271,6 +2279,7 @@
     "pt": "Bichos/Insetos",
     "zh": "動物與昆蟲色"
    },
+   "nurie": "a4ca199e2fd5",
    "chunks": [
     {
      "no": 1,
@@ -2575,6 +2584,7 @@
     "pt": "Cafeteria",
     "zh": "咖啡館色彩"
    },
+   "nurie": "18d2464daf7e",
    "chunks": [
     {
      "no": 1,
@@ -2821,6 +2831,7 @@
     "pt": "Quioto Sazonal",
     "zh": "京都四季"
    },
+   "nurie": "379502f24542",
    "chunks": [
     {
      "no": 1,
@@ -3067,6 +3078,7 @@
     "pt": "Dia da Criança",
     "zh": "日本兒童節色彩"
    },
+   "nurie": "fe14256575b9",
    "chunks": [
     {
      "no": 1,
@@ -3313,6 +3325,7 @@
     "pt": "Sushi",
     "zh": "壽司色彩"
    },
+   "nurie": "d60201ab6d53",
    "chunks": [
     {
      "no": 1,
@@ -3559,6 +3572,7 @@
     "pt": "Copa 2026",
     "zh": "2026 世足球衣"
    },
+   "nurie": "4637156dbab2",
    "chunks": [
     {
      "no": 1,
@@ -4269,6 +4283,7 @@
     "pt": "Aves do Mundo",
     "zh": "世界鳥類色彩"
    },
+   "nurie": "804ab8e920ad",
    "addedAt": "2026-11-01",
    "chunks": [
     {
@@ -4516,6 +4531,7 @@
     "pt": "Cidade à Noite",
     "zh": "都市夜景"
    },
+   "nurie": "750b42a44161",
    "addedAt": "2026-11-02",
    "chunks": [
     {
@@ -4757,6 +4773,7 @@
    "name": "世界の国旗色（新版）",
    "nameEn": "World Flag Colors",
    "icon": "🌍",
+   "nurie": "579dd3b23396",
    "addedAt": "2026-12-04",
    "chunks": [
     {
@@ -5064,6 +5081,7 @@
     "pt": "Festa de Verão",
     "zh": "夏日祭典色彩"
    },
+   "nurie": "7e12386e6076",
    "addedAt": "2026-11-02",
    "chunks": [
     {
@@ -5305,6 +5323,7 @@
    "name": "天気の色",
    "nameEn": "Weather Colors",
    "icon": "⛅",
+   "nurie": "b4cef26c5187",
    "addedAt": "2026-12-15",
    "chunks": [
     {
@@ -5426,6 +5445,7 @@
    "name": "世界の海の色",
    "nameEn": "World Ocean Colors",
    "icon": "🐠",
+   "nurie": "39f730520b07",
    "addedAt": "2026-11-28",
    "chunks": [
     {
@@ -5547,6 +5567,7 @@
    "name": "和菓子の色",
    "nameEn": "Wagashi Sweets",
    "icon": "🍡",
+   "nurie": "8f487a74239f",
    "addedAt": "2026-12-01",
    "chunks": [
     {
@@ -5674,6 +5695,7 @@
    "name": "宇宙・天体の色",
    "nameEn": "Space & Stars",
    "icon": "🪐",
+   "nurie": "799489a3ebe3",
    "addedAt": "2026-12-11",
    "chunks": [
     {
@@ -5795,6 +5817,7 @@
    "name": "名画の色",
    "nameEn": "Masterpiece Colors",
    "icon": "🖼️",
+   "nurie": "4ec21ab2ef74",
    "addedAt": "2026-11-28",
    "chunks": [
     {
@@ -5916,6 +5939,7 @@
    "name": "昭和レトロの色",
    "nameEn": "Showa Retro",
    "icon": "📻",
+   "nurie": "4d8b268711ee",
    "addedAt": "2026-11-28",
    "chunks": [
     {
@@ -6043,6 +6067,7 @@
    "name": "クリスマスの色",
    "nameEn": "Christmas Colors",
    "icon": "🎄",
+   "nurie": "f4b7a73137c4",
    "addedAt": "2026-11-28",
    "chunks": [
     {
@@ -6164,6 +6189,7 @@
    "name": "冬景色の色",
    "nameEn": "Winter Landscape Colors",
    "icon": "⛄",
+   "nurie": "c2766ee79a95",
    "addedAt": "2026-11-28",
    "chunks": [
     {
@@ -6285,6 +6311,7 @@
    "name": "ワインの色",
    "nameEn": "Wine Colors",
    "icon": "🍷",
+   "nurie": "8ed6825665af",
    "addedAt": "2026-11-28",
    "chunks": [
     {
@@ -6406,6 +6433,7 @@
    "name": "サンクスギビングの色",
    "nameEn": "Thanksgiving Colors",
    "icon": "🦃",
+   "nurie": "714e3632d70e",
    "addedAt": "2026-11-28",
    "chunks": [
     {
@@ -6527,6 +6555,7 @@
    "name": "国立公園の色",
    "nameEn": "National Park Colors",
    "icon": "🏞️",
+   "nurie": "aadbdacb1499",
    "addedAt": "2026-12-11",
    "chunks": [
     {
@@ -6648,6 +6677,7 @@
    "name": "アメリカンダイナーの色",
    "nameEn": "American Diner Colors",
    "icon": "🍔",
+   "nurie": "efe6b27ed6a1",
    "addedAt": "2026-12-04",
    "chunks": [
     {
@@ -6769,6 +6799,7 @@
    "name": "サウスウエストの色",
    "nameEn": "Southwest Desert Colors",
    "icon": "🌵",
+   "nurie": "a895d5ca8fb8",
    "addedAt": "2026-12-07",
    "chunks": [
     {
@@ -6890,6 +6921,7 @@
    "name": "メキシコの色",
    "nameEn": "Mexico Colors",
    "icon": "🌮",
+   "nurie": "9fbcac7db33c",
    "addedAt": "2026-12-20",
    "chunks": [
     {
@@ -7011,6 +7043,7 @@
    "name": "韓国料理の色",
    "nameEn": "Korean Food Colors",
    "icon": "🍲",
+   "nurie": "a7939154fd6c",
    "addedAt": "2026-12-11",
    "chunks": [
     {
@@ -7132,6 +7165,7 @@
    "name": "ハワイの色",
    "nameEn": "Hawaii Colors",
    "icon": "🌋",
+   "nurie": "69610798d778",
    "addedAt": "2026-12-11",
    "chunks": [
     {
@@ -7253,6 +7287,7 @@
    "name": "マイアミ・アールデコの色",
    "nameEn": "Miami Art Deco Colors",
    "icon": "🦩",
+   "nurie": "97d0cc484bc0",
    "addedAt": "2026-12-21",
    "chunks": [
     {
@@ -7364,6 +7399,128 @@
        "hex": "#0A6681",
        "name": "ディープシー",
        "nameEn": "Deep Sea"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cyberpunk",
+   "name": "サイバーパンクの色",
+   "nameEn": "Cyberpunk Colors",
+   "icon": "🤖",
+   "nurie": "fb2ee4678b2a",
+   "addedAt": "2026-12-23",
+   "chunks": [
+    {
+     "no": 1,
+     "name": "ネオンサイン",
+     "nameEn": "Neon Signs",
+     "free": true,
+     "colors": [
+      {
+       "hex": "#ED3592",
+       "name": "ネオンピンク",
+       "nameEn": "Neon Pink"
+      },
+      {
+       "hex": "#00B6CC",
+       "name": "エレクトリックシアン",
+       "nameEn": "Electric Cyan"
+      },
+      {
+       "hex": "#7A4DB2",
+       "name": "サイバーバイオレット",
+       "nameEn": "Cyber Violet"
+      },
+      {
+       "hex": "#A4DC18",
+       "name": "アシッドグリーン",
+       "nameEn": "Acid Green"
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "夜の街",
+     "nameEn": "Night City",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#192458",
+       "name": "ミッドナイトブルー",
+       "nameEn": "Midnight Blue"
+      },
+      {
+       "hex": "#262B3F",
+       "name": "ガンメタル",
+       "nameEn": "Gunmetal"
+      },
+      {
+       "hex": "#391A69",
+       "name": "ダークパープル",
+       "nameEn": "Dark Purple"
+      },
+      {
+       "hex": "#374673",
+       "name": "ネオンの雨",
+       "nameEn": "Neon Rain"
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "name": "ホログラム",
+     "nameEn": "Holograms",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#BDC2DB",
+       "name": "ホログラムシルバー",
+       "nameEn": "Hologram Silver"
+      },
+      {
+       "hex": "#66D6B2",
+       "name": "サイバーミント",
+       "nameEn": "Cyber Mint"
+      },
+      {
+       "hex": "#F57214",
+       "name": "プラズマオレンジ",
+       "nameEn": "Plasma Orange"
+      },
+      {
+       "hex": "#EC2048",
+       "name": "レーザーレッド",
+       "nameEn": "Laser Red"
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "name": "ターミナルとスクリーン",
+     "nameEn": "Terminal & Screens",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#18B448",
+       "name": "マトリックスグリーン",
+       "nameEn": "Matrix Green"
+      },
+      {
+       "hex": "#FFB30A",
+       "name": "ターミナルアンバー",
+       "nameEn": "Terminal Amber"
+      },
+      {
+       "hex": "#0D6FC9",
+       "name": "ブルースクリーン",
+       "nameEn": "Blue Screen"
+      },
+      {
+       "hex": "#C2007E",
+       "name": "グリッチマゼンタ",
+       "nameEn": "Glitch Magenta"
       }
      ]
     }
