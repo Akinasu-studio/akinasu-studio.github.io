@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "revision": 202612222047,
+ "revision": 202612242034,
  "themes": [
   {
    "id": "enogu",
@@ -7277,6 +7277,128 @@
        "hex": "#5A3A26",
        "name": "コナコーヒー",
        "nameEn": "Kona Coffee"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nyc",
+   "name": "ニューヨークの色",
+   "nameEn": "New York Colors",
+   "icon": "🗽",
+   "nurie": "fc910b794bc9",
+   "addedAt": "2026-12-25",
+   "chunks": [
+    {
+     "no": 1,
+     "name": "地下鉄",
+     "nameEn": "Subway",
+     "free": true,
+     "colors": [
+      {
+       "hex": "#ED4034",
+       "name": "1・2・3系統の赤",
+       "nameEn": "Red Line 1/2/3"
+      },
+      {
+       "hex": "#18963D",
+       "name": "4・5・6系統の緑",
+       "nameEn": "Green Line 4/5/6"
+      },
+      {
+       "hex": "#1F4FA8",
+       "name": "A・C・E系統の青",
+       "nameEn": "Blue Line A/C/E"
+      },
+      {
+       "hex": "#F26A25",
+       "name": "B・D・F・M系統の橙",
+       "nameEn": "Orange Line B/D/F/M"
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "街角",
+     "nameEn": "Street Corner",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#F9B80E",
+       "name": "イエローキャブ",
+       "nameEn": "Yellow Cab"
+      },
+      {
+       "hex": "#6E4535",
+       "name": "ブラウンストーン",
+       "nameEn": "Brownstone"
+      },
+      {
+       "hex": "#2B2D31",
+       "name": "非常階段の鉄",
+       "nameEn": "Fire Escape Iron"
+      },
+      {
+       "hex": "#B0563C",
+       "name": "ロフトの煉瓦",
+       "nameEn": "Loft Brick"
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "name": "名所",
+     "nameEn": "Landmarks",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#7FB9A6",
+       "name": "自由の女神",
+       "nameEn": "Statue of Liberty"
+      },
+      {
+       "hex": "#4E8F3E",
+       "name": "セントラルパーク",
+       "nameEn": "Central Park"
+      },
+      {
+       "hex": "#8A7A68",
+       "name": "ブルックリン橋",
+       "nameEn": "Brooklyn Bridge"
+      },
+      {
+       "hex": "#D8307F",
+       "name": "タイムズスクエアのマゼンタ",
+       "nameEn": "Times Square Magenta"
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "name": "食とカルチャー",
+     "nameEn": "Food & Culture",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#F5E1B6",
+       "name": "チーズケーキ",
+       "nameEn": "New York Cheesecake"
+      },
+      {
+       "hex": "#D2A05A",
+       "name": "ベーグル",
+       "nameEn": "Bagel"
+      },
+      {
+       "hex": "#8E1B2C",
+       "name": "ブロードウェイの幕",
+       "nameEn": "Broadway Curtain"
+      },
+      {
+       "hex": "#1B2A4E",
+       "name": "マンハッタンの夜空",
+       "nameEn": "Manhattan Night"
       }
      ]
     }
