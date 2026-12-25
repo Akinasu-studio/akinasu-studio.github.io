@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "revision": 202612242034,
+ "revision": 202612252029,
  "themes": [
   {
    "id": "enogu",
@@ -7643,6 +7643,128 @@
        "hex": "#C2007E",
        "name": "グリッチマゼンタ",
        "nameEn": "Glitch Magenta"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keiba",
+   "name": "競馬の色",
+   "nameEn": "Horse Racing Colors",
+   "icon": "🏇",
+   "nurie": "2f35b0a2d9a2",
+   "addedAt": "2026-12-26",
+   "chunks": [
+    {
+     "no": 1,
+     "name": "ジョッキーの帽子",
+     "nameEn": "Jockey Caps",
+     "free": true,
+     "colors": [
+      {
+       "hex": "#D9333F",
+       "name": "赤帽",
+       "nameEn": "Red Cap"
+      },
+      {
+       "hex": "#2B6CB8",
+       "name": "青帽",
+       "nameEn": "Blue Cap"
+      },
+      {
+       "hex": "#F6CF2F",
+       "name": "黄帽",
+       "nameEn": "Yellow Cap"
+      },
+      {
+       "hex": "#F29AB5",
+       "name": "桃帽",
+       "nameEn": "Pink Cap"
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "馬の毛色",
+     "nameEn": "Horse Coats",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#8A4E2C",
+       "name": "鹿毛",
+       "nameEn": "Bay"
+      },
+      {
+       "hex": "#C4743A",
+       "name": "栗毛",
+       "nameEn": "Chestnut"
+      },
+      {
+       "hex": "#C4C5CB",
+       "name": "芦毛",
+       "nameEn": "Gray"
+      },
+      {
+       "hex": "#46363A",
+       "name": "青鹿毛",
+       "nameEn": "Dark Bay"
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "name": "夕暮れの競馬場",
+     "nameEn": "Racecourse at Dusk",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#67AE4E",
+       "name": "ターフの緑",
+       "nameEn": "Turf Green"
+      },
+      {
+       "hex": "#CDA574",
+       "name": "ダートの砂",
+       "nameEn": "Dirt Track"
+      },
+      {
+       "hex": "#2F6B45",
+       "name": "生垣の深緑",
+       "nameEn": "Hedge Green"
+      },
+      {
+       "hex": "#F7B98A",
+       "name": "最終レースの空",
+       "nameEn": "Last Race Sky"
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "name": "晴れの表彰式",
+     "nameEn": "Winner's Circle",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#6B4596",
+       "name": "優勝レイの紫",
+       "nameEn": "Victory Sash Purple"
+      },
+      {
+       "hex": "#D9AE45",
+       "name": "トロフィーの金",
+       "nameEn": "Trophy Gold"
+      },
+      {
+       "hex": "#27386E",
+       "name": "ゼッケンの紺",
+       "nameEn": "Saddlecloth Navy"
+      },
+      {
+       "hex": "#7E8894",
+       "name": "蹄鉄の鋼",
+       "nameEn": "Horseshoe Steel"
       }
      ]
     }
