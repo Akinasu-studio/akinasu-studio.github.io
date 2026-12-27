@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "revision": 202612252029,
+ "revision": 202612271937,
  "themes": [
   {
    "id": "enogu",
@@ -6911,6 +6911,134 @@
        "hex": "#2A4A7A",
        "name": "織物の藍",
        "nameEn": "Weaving Indigo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oshogatsu",
+   "name": "お正月の色",
+   "nameEn": "New Year Colors",
+   "icon": "🎍",
+   "nurie": "706ad6a86828",
+   "addedAt": "2026-12-28",
+   "chunks": [
+    {
+     "no": 1,
+     "name": "おせちの重箱",
+     "nameEn": "Osechi Box",
+     "free": true,
+     "colors": [
+      {
+       "hex": "#2B1A24",
+       "name": "黒豆",
+       "nameEn": "Black Soybeans"
+      },
+      {
+       "hex": "#E5A93A",
+       "name": "伊達巻",
+       "nameEn": "Datemaki"
+      },
+      {
+       "hex": "#E4506B",
+       "name": "紅かまぼこ",
+       "nameEn": "Red Kamaboko"
+      },
+      {
+       "hex": "#2F4A3A",
+       "name": "昆布巻き",
+       "nameEn": "Kombu Roll"
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "縁起物",
+     "nameEn": "Lucky Charms",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#E6BE4A",
+       "name": "金箔",
+       "nameEn": "Gold Leaf"
+      },
+      {
+       "hex": "#2F5D3A",
+       "name": "松の緑",
+       "nameEn": "Pine Green"
+      },
+      {
+       "hex": "#F4C20D",
+       "name": "福寿草",
+       "nameEn": "Adonis Yellow"
+      },
+      {
+       "hex": "#C41E3A",
+       "name": "達磨の赤",
+       "nameEn": "Daruma Red",
+       "i18n": {
+        "es": "Manzana caramelo",
+        "ko": "사과사탕 레드",
+        "pt": "Maçã do Amor",
+        "zh": "蘋果糖紅"
+       }
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "name": "初詣と晴れ着",
+     "nameEn": "Hatsumode & Kimono",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#E0451F",
+       "name": "鳥居の朱",
+       "nameEn": "Torii Vermilion"
+      },
+      {
+       "hex": "#C9A06A",
+       "name": "絵馬の木肌",
+       "nameEn": "Ema Wood"
+      },
+      {
+       "hex": "#7A4E9B",
+       "name": "振袖の紫",
+       "nameEn": "Furisode Purple"
+      },
+      {
+       "hex": "#1C2849",
+       "name": "初詣の夜空",
+       "nameEn": "Hatsumode Night"
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "name": "初日の出",
+     "nameEn": "First Sunrise",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#F26A2E",
+       "name": "初日の出",
+       "nameEn": "First Sunrise"
+      },
+      {
+       "hex": "#5B7FB5",
+       "name": "初富士の青",
+       "nameEn": "Hatsu-Fuji Blue"
+      },
+      {
+       "hex": "#E0EAEB",
+       "name": "新雪の朝",
+       "nameEn": "Fresh Snow Morning"
+      },
+      {
+       "hex": "#EFE4D1",
+       "name": "羊毛のクリーム",
+       "nameEn": "Wool Cream"
       }
      ]
     }
