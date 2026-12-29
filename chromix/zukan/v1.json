@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "revision": 202612271937,
+ "revision": 202612292148,
  "themes": [
   {
    "id": "enogu",
@@ -7039,6 +7039,128 @@
        "hex": "#EFE4D1",
        "name": "羊毛のクリーム",
        "nameEn": "Wool Cream"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "onsen",
+   "name": "温泉の色",
+   "nameEn": "Hot Spring Colors",
+   "icon": "♨️",
+   "nurie": "b9033c1832c7",
+   "addedAt": "2026-12-30",
+   "chunks": [
+    {
+     "no": 1,
+     "name": "湯",
+     "nameEn": "Waters",
+     "free": true,
+     "colors": [
+      {
+       "hex": "#E0EAEB",
+       "name": "湯の花の白濁",
+       "nameEn": "Milky White Spring"
+      },
+      {
+       "hex": "#81C9DE",
+       "name": "にごり湯の青",
+       "nameEn": "Blue Spring"
+      },
+      {
+       "hex": "#C9A24A",
+       "name": "黄金の湯",
+       "nameEn": "Golden Spring"
+      },
+      {
+       "hex": "#A5522E",
+       "name": "鉄泉の赤茶",
+       "nameEn": "Iron Spring"
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "旅館",
+     "nameEn": "Ryokan",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#D7B389",
+       "name": "檜風呂",
+       "nameEn": "Hinoki Bath"
+      },
+      {
+       "hex": "#1F3A6B",
+       "name": "浴衣の藍",
+       "nameEn": "Yukata Indigo"
+      },
+      {
+       "hex": "#9BAA6E",
+       "name": "畳の緑",
+       "nameEn": "Tatami Green"
+      },
+      {
+       "hex": "#EEE8D8",
+       "name": "障子の和紙",
+       "nameEn": "Shoji Paper"
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "name": "湯上がり",
+     "nameEn": "After the Bath",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#F2A59B",
+       "name": "湯上がりの頬",
+       "nameEn": "Flushed Cheeks"
+      },
+      {
+       "hex": "#1F7A4D",
+       "name": "卓球台の緑",
+       "nameEn": "Table Tennis Green"
+      },
+      {
+       "hex": "#B58B63",
+       "name": "コーヒー牛乳",
+       "nameEn": "Coffee Milk"
+      },
+      {
+       "hex": "#F0C1D2",
+       "name": "フルーツ牛乳",
+       "nameEn": "Fruit Milk"
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "name": "露天風呂",
+     "nameEn": "Open-air Bath",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#EBEBEB",
+       "name": "雪見の白",
+       "nameEn": "Snow View White"
+      },
+      {
+       "hex": "#CCCDD2",
+       "name": "湯けむりの灰",
+       "nameEn": "Steam Gray"
+      },
+      {
+       "hex": "#3A3A40",
+       "name": "岩風呂の黒",
+       "nameEn": "Rock Bath Dark"
+      },
+      {
+       "hex": "#1C2A4A",
+       "name": "露天の夜空",
+       "nameEn": "Open-air Night Sky"
       }
      ]
     }
