@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "revision": 202612292148,
+ "revision": 202612312119,
  "themes": [
   {
    "id": "enogu",
@@ -7039,6 +7039,128 @@
        "hex": "#EFE4D1",
        "name": "羊毛のクリーム",
        "nameEn": "Wool Cream"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ukiyoe",
+   "name": "浮世絵の色",
+   "nameEn": "Ukiyo-e Colors",
+   "icon": "🌊",
+   "nurie": "7c6b3c512ca1",
+   "addedAt": "2027-01-01",
+   "chunks": [
+    {
+     "no": 1,
+     "name": "藍と墨",
+     "nameEn": "Indigo & Ink",
+     "free": true,
+     "colors": [
+      {
+       "hex": "#244095",
+       "name": "ベロ藍",
+       "nameEn": "Prussian Blue"
+      },
+      {
+       "hex": "#2A2A2E",
+       "name": "墨",
+       "nameEn": "Sumi Black"
+      },
+      {
+       "hex": "#3E8FB0",
+       "name": "浅葱",
+       "nameEn": "Asagi"
+      },
+      {
+       "hex": "#E5E0CD",
+       "name": "空摺",
+       "nameEn": "Blind Print Cream"
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "紅と黄",
+     "nameEn": "Reds & Yellows",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#D75569",
+       "name": "紅摺",
+       "nameEn": "Beni-zuri"
+      },
+      {
+       "hex": "#E6C84B",
+       "name": "黄蘗",
+       "nameEn": "Kihada"
+      },
+      {
+       "hex": "#D9552B",
+       "name": "丹",
+       "nameEn": "Tan Orange"
+      },
+      {
+       "hex": "#B5703F",
+       "name": "代赭",
+       "nameEn": "Taishaku"
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "name": "緑と紫",
+     "nameEn": "Greens & Purples",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#A4C36B",
+       "name": "萌黄",
+       "nameEn": "Moegi"
+      },
+      {
+       "hex": "#2F5E4A",
+       "name": "千歳緑",
+       "nameEn": "Chitose Green"
+      },
+      {
+       "hex": "#6B3F8C",
+       "name": "江戸紫",
+       "nameEn": "Edo Purple"
+      },
+      {
+       "hex": "#A790C7",
+       "name": "藤色",
+       "nameEn": "Fuji"
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "name": "大波と空",
+     "nameEn": "Great Wave & Sky",
+     "free": false,
+     "colors": [
+      {
+       "hex": "#EBE9E4",
+       "name": "波頭の白",
+       "nameEn": "Foam White"
+      },
+      {
+       "hex": "#2E5E9E",
+       "name": "大波の青",
+       "nameEn": "Wave Blue"
+      },
+      {
+       "hex": "#6E8FB8",
+       "name": "富士の青",
+       "nameEn": "Fuji Blue"
+      },
+      {
+       "hex": "#EDB28B",
+       "name": "朝焼け",
+       "nameEn": "Dawn Glow"
       }
      ]
     }
